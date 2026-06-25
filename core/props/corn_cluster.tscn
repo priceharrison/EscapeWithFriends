@@ -72,91 +72,77 @@ texture_filter = 3
 texture_repeat = true
 
 [sub_resource type="StandardMaterial3D" id="Mat_Ear"]
-albedo_color = Color(0.72, 0.62, 0.22, 1)
-roughness = 0.7
+albedo_color = Color(0.46, 0.38, 0.16, 1)
+roughness = 0.88
 
 [node name="CornCluster" type="Node3D"]
 
 [node name="Stalk1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 1.3, 0.0)
 mesh = SubResource("Mesh_Stalk")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Stalk")
 
 [node name="Tuft1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 2.55, 0.0)
 mesh = SubResource("Mesh_Tuft")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Tuft")
 
 [node name="Ear1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 1.6, 0.0)
 mesh = SubResource("Mesh_Ear")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Ear")
 
 [node name="Stalk2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 1.3, 0.1)
 mesh = SubResource("Mesh_Stalk")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Stalk")
 
 [node name="Tuft2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 2.55, 0.1)
 mesh = SubResource("Mesh_Tuft")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Tuft")
 
 [node name="Stalk3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 1.3, 0.06)
 mesh = SubResource("Mesh_Stalk")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Stalk")
 
 [node name="Tuft3" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 2.55, 0.06)
 mesh = SubResource("Mesh_Tuft")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Tuft")
 
 [node name="Stalk4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 1.3, -0.24)
 mesh = SubResource("Mesh_Stalk")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Stalk")
 
 [node name="Tuft4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 2.55, -0.24)
 mesh = SubResource("Mesh_Tuft")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Tuft")
 
 [node name="Ear4" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 1.55, -0.24)
 mesh = SubResource("Mesh_Ear")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Ear")
 
 [node name="Stalk5" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.3, -0.28)
 mesh = SubResource("Mesh_Stalk")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Stalk")
 
 [node name="Tuft5" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 2.55, -0.28)
 mesh = SubResource("Mesh_Tuft")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Tuft")
 
 [node name="Stalk6" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.3, -0.05)
 mesh = SubResource("Mesh_Stalk")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Stalk")
 
 [node name="Tuft6" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 2.55, -0.05)
 mesh = SubResource("Mesh_Tuft")
-cast_shadow = 0
 surface_material_override/0 = SubResource("Mat_Tuft")

@@ -32,18 +32,18 @@ albedo_color = Color(0.28, 0.18, 0.1, 1)
 roughness = 0.9
 
 [sub_resource type="StandardMaterial3D" id="Mat_Burlap"]
-albedo_color = Color(0.55, 0.42, 0.24, 1)
+albedo_color = Color(0.30, 0.22, 0.13, 1)
 roughness = 1.0
 
 [sub_resource type="StandardMaterial3D" id="Mat_Hat"]
-albedo_color = Color(0.65, 0.55, 0.28, 1)
+albedo_color = Color(0.28, 0.22, 0.12, 1)
 roughness = 0.95
 
 [sub_resource type="StandardMaterial3D" id="Mat_Eye"]
 albedo_color = Color(0.9, 0.5, 0.1, 1)
 emission_enabled = true
 emission = Color(1.0, 0.45, 0.05, 1)
-emission_energy_multiplier = 0.9
+emission_energy_multiplier = 2.0
 
 [sub_resource type="BoxShape3D" id="Shape_Post"]
 size = Vector3(0.3, 2.0, 0.3)

@@ -253,7 +253,7 @@ L 'texture_filter = 3'
 L 'texture_repeat = true'
 L ''
 L '[sub_resource type="StandardMaterial3D" id="Mat_CrateWood"]'
-L 'albedo_color = Color(0.36, 0.24, 0.13, 1)'
+L 'albedo_color = Color(0.26, 0.17, 0.09, 1)'
 L 'albedo_texture = SubResource("NT_GroundAlbedo")'
 L 'roughness = 0.85'
 L 'normal_enabled = true'
@@ -300,7 +300,7 @@ L 'background_mode = 1'
 L 'background_color = Color(0.01, 0.014, 0.028, 1)'
 L 'ambient_light_source = 2'
 L 'ambient_light_color = Color(0.05, 0.06, 0.1, 1)'
-L 'ambient_light_energy = 0.30'
+L 'ambient_light_energy = 0.22'
 L 'tonemap_mode = 4'
 L 'tonemap_exposure = 1.35'
 L 'tonemap_white = 4.5'
@@ -330,7 +330,7 @@ L 'fog_density = 0.006'
 L 'fog_aerial_perspective = 0.0'
 L 'fog_sky_affect = 1.0'
 L 'volumetric_fog_enabled = true'
-L 'volumetric_fog_density = 0.015'
+L 'volumetric_fog_density = 0.020'
 L 'volumetric_fog_albedo = Color(0.62, 0.68, 0.8, 1)'
 L 'volumetric_fog_emission = Color(0.01, 0.015, 0.03, 1)'
 L 'volumetric_fog_emission_energy = 0.0'
@@ -392,14 +392,22 @@ for ($c = 0; $c -lt $cols; $c++) {
 }
 Write-Host "Emitted $wallIdx wall segments."
 
-# Corn decoration on ~55% of corridor-facing wall cells
+# Corn decoration on ~30% of corridor-facing wall cells, each rotated by Y-axis using
+# a position-derived index (no extra rng calls) so downstream loot/battery sequence is unchanged.
 $cornIdx = 0
 foreach ($cell in $cornCells) {
     if ($rng.NextDouble() -gt 0.3) { continue }
     $p = $cell.Split(','); $c = [int]$p[0]; $r = [int]$p[1]
     $s = 1.0 + $rng.NextDouble() * 0.2
+    $ns = -$s; $cx = $xs[$c]; $cz = $zs[$r]
+    $cornTf = switch (($c + $r) % 4) {
+        0 { "Transform3D($s, 0, 0, 0, $s, 0, 0, 0, $s, $cx, 0, $cz)" }
+        1 { "Transform3D(0, 0, $ns, 0, $s, 0, $s, 0, 0, $cx, 0, $cz)" }
+        2 { "Transform3D($ns, 0, 0, 0, $s, 0, 0, 0, $ns, $cx, 0, $cz)" }
+        3 { "Transform3D(0, 0, $s, 0, $s, 0, $ns, 0, 0, $cx, 0, $cz)" }
+    }
     L "[node name=`"Corn$cornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
-    L "transform = $(Tf $s $s $s $xs[$c] 0 $zs[$r])"
+    L "transform = $cornTf"
     L ''
     $cornIdx++
 }
@@ -412,12 +420,20 @@ L ''
 L "[node name=`"Windmill`" parent=`".`" instance=ExtResource(`"8_mill`")]"
 L "transform = $(Tf 1 1 1 ($xs[0] - 3) 0 $zs[(RoomRow 2)])"
 L ''
-$scareRooms = @(@(1, 1), @(6, 4), @(1, 7), @(6, 9)); $si = 0
-foreach ($s in $scareRooms) {
+$scareRooms = @(@(1, 1), @(6, 4), @(1, 7), @(6, 9))
+# Each scarecrow faces a different cardinal direction (90° increments around Y).
+$scareBasis = @(
+    "Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1",       # 0°
+    "Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0",      # 90°
+    "Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1",     # 180°
+    "Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0"       # 270°
+)
+for ($si = 0; $si -lt $scareRooms.Count; $si++) {
+    $sr = $scareRooms[$si]
+    $sx = $xs[(RoomCol $sr[0])]; $sz = $zs[(RoomRow $sr[1])]
     L "[node name=`"Scarecrow$si`" parent=`".`" instance=ExtResource(`"5_scare`")]"
-    L "transform = $(Tf 1 1 1 $xs[(RoomCol $s[0])] 0 $zs[(RoomRow $s[1])])"
+    L "transform = $($scareBasis[$si]), $sx, 0, $sz)"
     L ''
-    $si++
 }
 
 # Reactive crates
