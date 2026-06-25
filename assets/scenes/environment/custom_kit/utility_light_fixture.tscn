@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="1_m"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_emit_amber.tres" id="2_a"]
+
+[sub_resource type="BoxMesh" id="BM_housing"]
+size = Vector3(0.56, 0.065, 0.56)
+
+[sub_resource type="BoxMesh" id="BM_panel"]
+size = Vector3(0.46, 0.040, 0.46)
+
+[sub_resource type="BoxMesh" id="BM_rod"]
+size = Vector3(0.040, 0.18, 0.040)
+
+[node name="UtilityLightFixture" type="Node3D"]
+
+[node name="Rod" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+cast_shadow = 0
+mesh = SubResource("BM_rod")
+material_override = ExtResource("1_m")
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_housing")
+material_override = ExtResource("1_m")
+
+[node name="EmitPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.014, 0)
+cast_shadow = 0
+mesh = SubResource("BM_panel")
+material_override = ExtResource("2_a")

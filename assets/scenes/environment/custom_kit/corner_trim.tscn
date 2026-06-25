@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="1_m"]
+
+[sub_resource type="BoxMesh" id="BM_arm_z"]
+size = Vector3(0.06, 3.2, 0.06)
+
+[sub_resource type="BoxMesh" id="BM_arm_x"]
+size = Vector3(0.06, 3.2, 0.06)
+
+[node name="CornerTrim" type="Node3D"]
+
+[node name="ArmZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0.03)
+cast_shadow = 0
+mesh = SubResource("BM_arm_z")
+material_override = ExtResource("1_m")
+
+[node name="ArmX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 1.6, 0)
+cast_shadow = 0
+mesh = SubResource("BM_arm_x")
+material_override = ExtResource("1_m")

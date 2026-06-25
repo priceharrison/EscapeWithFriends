@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="1_m"]
+
+[sub_resource type="BoxMesh" id="BM_side"]
+size = Vector3(0.14, 3.2, 0.05)
+
+[sub_resource type="BoxMesh" id="BM_top"]
+size = Vector3(3.28, 0.14, 0.05)
+
+[sub_resource type="BoxMesh" id="BM_reveal"]
+size = Vector3(0.06, 3.2, 0.28)
+
+[node name="DoorwayFrameIndustrial" type="Node3D"]
+
+[node name="SideL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 1.6, 0)
+cast_shadow = 0
+mesh = SubResource("BM_side")
+material_override = ExtResource("1_m")
+
+[node name="SideR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.57, 1.6, 0)
+cast_shadow = 0
+mesh = SubResource("BM_side")
+material_override = ExtResource("1_m")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.13, 0)
+cast_shadow = 0
+mesh = SubResource("BM_top")
+material_override = ExtResource("1_m")
+
+[node name="RevealL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57, 1.6, 0.12)
+cast_shadow = 0
+mesh = SubResource("BM_reveal")
+material_override = ExtResource("1_m")
+
+[node name="RevealR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.57, 1.6, 0.12)
+cast_shadow = 0
+mesh = SubResource("BM_reveal")
+material_override = ExtResource("1_m")

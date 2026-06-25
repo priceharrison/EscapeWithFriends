@@ -1,0 +1,73 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_concrete_dark.tres" id="1_c"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="2_m"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_emit_green.tres" id="3_g"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_paint_hazard.tres" id="4_h"]
+
+[sub_resource type="BoxMesh" id="BM_bg"]
+size = Vector3(4.0, 3.2, 0.015)
+
+[sub_resource type="BoxMesh" id="BM_body"]
+size = Vector3(1.6, 2.2, 0.09)
+
+[sub_resource type="BoxMesh" id="BM_top_unit"]
+size = Vector3(1.6, 0.55, 0.08)
+
+[sub_resource type="BoxMesh" id="BM_indicator"]
+size = Vector3(0.28, 0.14, 0.030)
+
+[sub_resource type="BoxMesh" id="BM_pipe"]
+size = Vector3(0.09, 1.6, 0.09)
+
+[sub_resource type="BoxMesh" id="BM_hazard_stripe"]
+size = Vector3(4.0, 0.22, 0.022)
+
+[node name="LandmarkGreenMachineWall" type="Node3D"]
+
+[node name="BgPanel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_bg")
+material_override = ExtResource("1_c")
+
+[node name="HazardStripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.49, 0.014)
+cast_shadow = 0
+mesh = SubResource("BM_hazard_stripe")
+material_override = ExtResource("4_h")
+
+[node name="MachineBody" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, -0.05, 0.055)
+cast_shadow = 0
+mesh = SubResource("BM_body")
+material_override = ExtResource("2_m")
+
+[node name="MachineTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.375, 0.048)
+cast_shadow = 0
+mesh = SubResource("BM_top_unit")
+material_override = ExtResource("2_m")
+
+[node name="Pipe1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.4, 0.06)
+cast_shadow = 0
+mesh = SubResource("BM_pipe")
+material_override = ExtResource("2_m")
+
+[node name="Indicator1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.65, 0.110)
+cast_shadow = 0
+mesh = SubResource("BM_indicator")
+material_override = ExtResource("3_g")
+
+[node name="Indicator2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.10, 0.65, 0.110)
+cast_shadow = 0
+mesh = SubResource("BM_indicator")
+material_override = ExtResource("3_g")
+
+[node name="Indicator3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.36, 0.110)
+cast_shadow = 0
+mesh = SubResource("BM_indicator")
+material_override = ExtResource("3_g")

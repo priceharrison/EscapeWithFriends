@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="1_m"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_concrete_dark.tres" id="2_c"]
+
+[sub_resource type="BoxMesh" id="BM_tile"]
+size = Vector3(2.0, 0.012, 2.0)
+
+[sub_resource type="BoxMesh" id="BM_line_z"]
+size = Vector3(2.0, 0.014, 0.020)
+
+[sub_resource type="BoxMesh" id="BM_line_x"]
+size = Vector3(0.020, 0.014, 2.0)
+
+[node name="FloorTileMetal" type="Node3D"]
+
+[node name="Tile" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_tile")
+material_override = ExtResource("1_m")
+
+[node name="LineZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+cast_shadow = 0
+mesh = SubResource("BM_line_z")
+material_override = ExtResource("2_c")
+
+[node name="LineX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+cast_shadow = 0
+mesh = SubResource("BM_line_x")
+material_override = ExtResource("2_c")

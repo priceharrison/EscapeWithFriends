@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_paint_hazard.tres" id="1_ph"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="2_m"]
+
+[sub_resource type="BoxMesh" id="BM_bg"]
+size = Vector3(0.80, 0.60, 0.012)
+
+[sub_resource type="BoxMesh" id="BM_border"]
+size = Vector3(0.88, 0.68, 0.008)
+
+[sub_resource type="BoxMesh" id="BM_label"]
+size = Vector3(0.60, 0.16, 0.016)
+
+[node name="WarnSignPanel" type="Node3D"]
+
+[node name="Border" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_border")
+material_override = ExtResource("2_m")
+
+[node name="BgYellow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.006)
+cast_shadow = 0
+mesh = SubResource("BM_bg")
+material_override = ExtResource("1_ph")
+
+[node name="LabelBar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.014)
+cast_shadow = 0
+mesh = SubResource("BM_label")
+material_override = ExtResource("2_m")

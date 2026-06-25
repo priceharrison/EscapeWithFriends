@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_floor_grimy.tres" id="1_fg"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="2_m"]
+
+[sub_resource type="BoxMesh" id="BM_tile"]
+size = Vector3(2.0, 0.012, 2.0)
+
+[sub_resource type="BoxMesh" id="BM_grout_z"]
+size = Vector3(2.0, 0.014, 0.025)
+
+[sub_resource type="BoxMesh" id="BM_grout_x"]
+size = Vector3(0.025, 0.014, 2.0)
+
+[node name="FloorTileGrimy" type="Node3D"]
+
+[node name="Tile" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_tile")
+material_override = ExtResource("1_fg")
+
+[node name="GroutZ" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+cast_shadow = 0
+mesh = SubResource("BM_grout_z")
+material_override = ExtResource("2_m")
+
+[node name="GroutX" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 0)
+cast_shadow = 0
+mesh = SubResource("BM_grout_x")
+material_override = ExtResource("2_m")

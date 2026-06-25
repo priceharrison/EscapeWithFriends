@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_concrete_dark.tres" id="1_c"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="2_m"]
+
+[sub_resource type="BoxMesh" id="BM_panel"]
+size = Vector3(4.0, 3.2, 0.015)
+
+[sub_resource type="BoxMesh" id="BM_div"]
+size = Vector3(0.05, 3.2, 0.026)
+
+[sub_resource type="BoxMesh" id="BM_strip"]
+size = Vector3(4.0, 0.12, 0.026)
+
+[node name="WallPanelIndustrial" type="Node3D"]
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_panel")
+material_override = ExtResource("1_c")
+
+[node name="DivL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 0, 0.008)
+cast_shadow = 0
+mesh = SubResource("BM_div")
+material_override = ExtResource("2_m")
+
+[node name="DivR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0, 0.008)
+cast_shadow = 0
+mesh = SubResource("BM_div")
+material_override = ExtResource("2_m")
+
+[node name="BaseStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.54, 0.010)
+cast_shadow = 0
+mesh = SubResource("BM_strip")
+material_override = ExtResource("2_m")
+
+[node name="HeaderStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0.010)
+cast_shadow = 0
+mesh = SubResource("BM_strip")
+material_override = ExtResource("2_m")

@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_concrete_dark.tres" id="1_c"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="2_m"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_paint_hazard.tres" id="3_h"]
+
+[sub_resource type="BoxMesh" id="BM_bg"]
+size = Vector3(4.0, 3.2, 0.015)
+
+[sub_resource type="BoxMesh" id="BM_hazard_mid"]
+size = Vector3(4.0, 1.10, 0.024)
+
+[sub_resource type="BoxMesh" id="BM_hazard_edge"]
+size = Vector3(4.0, 0.28, 0.028)
+
+[sub_resource type="BoxMesh" id="BM_sign_box"]
+size = Vector3(0.65, 0.65, 0.032)
+
+[sub_resource type="BoxMesh" id="BM_marker"]
+size = Vector3(0.16, 0.16, 0.040)
+
+[node name="LandmarkYellowHazardWall" type="Node3D"]
+
+[node name="BgPanel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_bg")
+material_override = ExtResource("1_c")
+
+[node name="HazardBandMid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0.014)
+cast_shadow = 0
+mesh = SubResource("BM_hazard_mid")
+material_override = ExtResource("3_h")
+
+[node name="HazardEdgeTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, 0.016)
+cast_shadow = 0
+mesh = SubResource("BM_hazard_edge")
+material_override = ExtResource("2_m")
+
+[node name="HazardEdgeBot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.64, 0.016)
+cast_shadow = 0
+mesh = SubResource("BM_hazard_edge")
+material_override = ExtResource("2_m")
+
+[node name="SignBox" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, -0.05, 0.030)
+cast_shadow = 0
+mesh = SubResource("BM_sign_box")
+material_override = ExtResource("3_h")
+
+[node name="MarkerTL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0.54, 0.022)
+cast_shadow = 0
+mesh = SubResource("BM_marker")
+material_override = ExtResource("2_m")
+
+[node name="MarkerTR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.54, 0.022)
+cast_shadow = 0
+mesh = SubResource("BM_marker")
+material_override = ExtResource("2_m")

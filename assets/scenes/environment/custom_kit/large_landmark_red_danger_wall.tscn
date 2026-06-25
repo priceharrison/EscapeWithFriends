@@ -1,0 +1,63 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="1_m"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_concrete_dark.tres" id="2_c"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_emit_red.tres" id="3_r"]
+
+[sub_resource type="BoxMesh" id="BM_bg"]
+size = Vector3(4.0, 3.2, 0.015)
+
+[sub_resource type="BoxMesh" id="BM_red_stripe"]
+size = Vector3(4.0, 0.32, 0.028)
+
+[sub_resource type="BoxMesh" id="BM_door_shape"]
+size = Vector3(1.1, 2.4, 0.030)
+
+[sub_resource type="BoxMesh" id="BM_door_frame"]
+size = Vector3(1.30, 2.60, 0.016)
+
+[sub_resource type="BoxMesh" id="BM_warn_light"]
+size = Vector3(0.16, 0.16, 0.036)
+
+[node name="LandmarkRedDangerWall" type="Node3D"]
+
+[node name="BgPanel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_bg")
+material_override = ExtResource("1_m")
+
+[node name="RedStripeTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.44, 0.018)
+cast_shadow = 0
+mesh = SubResource("BM_red_stripe")
+material_override = ExtResource("3_r")
+
+[node name="RedStripeBot" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.44, 0.018)
+cast_shadow = 0
+mesh = SubResource("BM_red_stripe")
+material_override = ExtResource("3_r")
+
+[node name="DoorShape" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.022)
+cast_shadow = 0
+mesh = SubResource("BM_door_shape")
+material_override = ExtResource("2_c")
+
+[node name="DoorFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.010)
+cast_shadow = 0
+mesh = SubResource("BM_door_frame")
+material_override = ExtResource("1_m")
+
+[node name="WarnLightL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.80, 1.1, 0.026)
+cast_shadow = 0
+mesh = SubResource("BM_warn_light")
+material_override = ExtResource("3_r")
+
+[node name="WarnLightR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.80, 1.1, 0.026)
+cast_shadow = 0
+mesh = SubResource("BM_warn_light")
+material_override = ExtResource("3_r")

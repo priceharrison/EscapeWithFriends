@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_concrete_dark.tres" id="1_c"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_dark.tres" id="2_m"]
+
+[sub_resource type="BoxMesh" id="BM_panel"]
+size = Vector3(4.0, 3.2, 0.015)
+
+[sub_resource type="BoxMesh" id="BM_vent_frame"]
+size = Vector3(1.1, 0.70, 0.032)
+
+[sub_resource type="BoxMesh" id="BM_slat"]
+size = Vector3(0.90, 0.06, 0.028)
+
+[node name="WallPanelWithVent" type="Node3D"]
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_panel")
+material_override = ExtResource("1_c")
+
+[node name="VentFrame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.6, 0.018)
+cast_shadow = 0
+mesh = SubResource("BM_vent_frame")
+material_override = ExtResource("2_m")
+
+[node name="Slat1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.82, 0.030)
+cast_shadow = 0
+mesh = SubResource("BM_slat")
+material_override = ExtResource("2_m")
+
+[node name="Slat2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.64, 0.030)
+cast_shadow = 0
+mesh = SubResource("BM_slat")
+material_override = ExtResource("2_m")
+
+[node name="Slat3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.46, 0.030)
+cast_shadow = 0
+mesh = SubResource("BM_slat")
+material_override = ExtResource("2_m")
+
+[node name="Slat4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.28, 0.030)
+cast_shadow = 0
+mesh = SubResource("BM_slat")
+material_override = ExtResource("2_m")

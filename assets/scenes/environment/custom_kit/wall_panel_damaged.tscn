@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_concrete_grimy.tres" id="1_cg"]
+[ext_resource type="Material" path="res://assets/materials/custom_kit/mat_metal_rust.tres" id="2_mr"]
+
+[sub_resource type="BoxMesh" id="BM_panel"]
+size = Vector3(4.0, 3.2, 0.015)
+
+[sub_resource type="BoxMesh" id="BM_patch"]
+size = Vector3(1.4, 0.9, 0.022)
+
+[sub_resource type="BoxMesh" id="BM_strip"]
+size = Vector3(4.0, 0.12, 0.026)
+
+[node name="WallPanelDamaged" type="Node3D"]
+
+[node name="Panel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("BM_panel")
+material_override = ExtResource("1_cg")
+
+[node name="RustPatch1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.6, 0.010)
+cast_shadow = 0
+mesh = SubResource("BM_patch")
+material_override = ExtResource("2_mr")
+
+[node name="RustPatch2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, -0.7, 0.010)
+cast_shadow = 0
+mesh = SubResource("BM_patch")
+material_override = ExtResource("2_mr")
+
+[node name="BaseStrip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.54, 0.010)
+cast_shadow = 0
+mesh = SubResource("BM_strip")
+material_override = ExtResource("2_mr")
