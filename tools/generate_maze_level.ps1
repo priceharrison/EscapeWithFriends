@@ -233,7 +233,7 @@ L 'seamless = true'
 L 'noise = SubResource("FNL_GroundDetail")'
 L ''
 L '[sub_resource type="StandardMaterial3D" id="Mat_Dirt"]'
-L 'albedo_color = Color(0.16, 0.12, 0.08, 1)'
+L 'albedo_color = Color(0.30, 0.25, 0.18, 1)'
 L 'albedo_texture = SubResource("NT_GroundAlbedo")'
 L 'roughness = 1.0'
 L 'roughness_texture = SubResource("NT_GroundRough")'
@@ -253,7 +253,7 @@ L 'texture_filter = 3'
 L 'texture_repeat = true'
 L ''
 L '[sub_resource type="StandardMaterial3D" id="Mat_CrateWood"]'
-L 'albedo_color = Color(0.26, 0.17, 0.09, 1)'
+L 'albedo_color = Color(0.34, 0.24, 0.14, 1)'
 L 'albedo_texture = SubResource("NT_GroundAlbedo")'
 L 'roughness = 0.85'
 L 'normal_enabled = true'
@@ -268,8 +268,8 @@ L ''
 L '[sub_resource type="StandardMaterial3D" id="Mat_ZoneMarker"]'
 L 'albedo_color = Color(0.05, 0.7, 0.2, 1)'
 L 'emission_enabled = true'
-L 'emission = Color(0.0, 0.45, 0.12, 1)'
-L 'emission_energy_multiplier = 0.4'
+L 'emission = Color(0.05, 0.55, 0.15, 1)'
+L 'emission_energy_multiplier = 0.9'
 L 'roughness = 0.5'
 L ''
 L '[sub_resource type="StandardMaterial3D" id="Mat_Moon"]'
@@ -277,7 +277,7 @@ L 'shading_mode = 0'
 L 'albedo_color = Color(0.85, 0.88, 1.0, 1)'
 L 'emission_enabled = true'
 L 'emission = Color(0.8, 0.85, 1.0, 1)'
-L 'emission_energy_multiplier = 2.0'
+L 'emission_energy_multiplier = 3.2'
 L ''
 L '[sub_resource type="BoxMesh" id="BoxMesh_unit"]'
 L 'size = Vector3(1, 1, 1)'
@@ -292,18 +292,18 @@ L '[sub_resource type="BoxMesh" id="BoxMesh_marker"]'
 L 'size = Vector3(6, 0.02, 6)'
 L ''
 L '[sub_resource type="SphereMesh" id="SphereMesh_moon"]'
-L 'radius = 3.0'
-L 'height = 6.0'
+L 'radius = 4.0'
+L 'height = 8.0'
 L ''
 L '[sub_resource type="Environment" id="Env_Night"]'
 L 'background_mode = 1'
-L 'background_color = Color(0.01, 0.014, 0.028, 1)'
+L 'background_color = Color(0.008, 0.012, 0.024, 1)'
 L 'ambient_light_source = 2'
-L 'ambient_light_color = Color(0.05, 0.06, 0.1, 1)'
-L 'ambient_light_energy = 0.22'
+L 'ambient_light_color = Color(0.04, 0.055, 0.1, 1)'
+L 'ambient_light_energy = 0.18'
 L 'tonemap_mode = 4'
-L 'tonemap_exposure = 1.35'
-L 'tonemap_white = 4.5'
+L 'tonemap_exposure = 1.25'
+L 'tonemap_white = 5.0'
 L 'ssao_enabled = true'
 L 'ssao_radius = 0.5'
 L 'ssao_intensity = 1.0'
@@ -314,38 +314,38 @@ L 'ssao_sharpness = 0.98'
 L 'ssil_enabled = false'
 L 'glow_enabled = true'
 L 'glow_normalized = false'
-L 'glow_intensity = 0.55'
+L 'glow_intensity = 0.7'
 L 'glow_strength = 1.0'
-L 'glow_bloom = 0.05'
+L 'glow_bloom = 0.1'
 L 'glow_blend_mode = 1'
-L 'glow_hdr_threshold = 1.1'
+L 'glow_hdr_threshold = 1.0'
 L 'glow_hdr_scale = 2.0'
 L 'glow_hdr_luminance_cap = 12.0'
 L 'fog_enabled = true'
 L 'fog_mode = 0'
-L 'fog_light_color = Color(0.02, 0.03, 0.06, 1)'
-L 'fog_light_energy = 0.15'
+L 'fog_light_color = Color(0.045, 0.06, 0.085, 1)'
+L 'fog_light_energy = 0.3'
 L 'fog_sun_scatter = 0.0'
-L 'fog_density = 0.006'
-L 'fog_aerial_perspective = 0.0'
-L 'fog_sky_affect = 1.0'
+L 'fog_density = 0.045'
+L 'fog_aerial_perspective = 0.5'
+L 'fog_sky_affect = 0.7'
 L 'volumetric_fog_enabled = true'
-L 'volumetric_fog_density = 0.020'
-L 'volumetric_fog_albedo = Color(0.62, 0.68, 0.8, 1)'
+L 'volumetric_fog_density = 0.028'
+L 'volumetric_fog_albedo = Color(0.5, 0.58, 0.72, 1)'
 L 'volumetric_fog_emission = Color(0.01, 0.015, 0.03, 1)'
 L 'volumetric_fog_emission_energy = 0.0'
 L 'volumetric_fog_gi_inject = 0.1'
-L 'volumetric_fog_anisotropy = 0.3'
-L 'volumetric_fog_length = 36.0'
+L 'volumetric_fog_anisotropy = 0.45'
+L 'volumetric_fog_length = 32.0'
 L 'volumetric_fog_detail_spread = 2.0'
-L 'volumetric_fog_ambient_inject = 0.05'
+L 'volumetric_fog_ambient_inject = 0.08'
 L 'volumetric_fog_sky_affect = 0.4'
 L 'volumetric_fog_temporal_reprojection_enabled = true'
 L 'volumetric_fog_temporal_reprojection_amount = 0.9'
 L 'adjustment_enabled = true'
-L 'adjustment_brightness = 1.15'
-L 'adjustment_contrast = 1.08'
-L 'adjustment_saturation = 0.85'
+L 'adjustment_brightness = 1.12'
+L 'adjustment_contrast = 1.18'
+L 'adjustment_saturation = 0.8'
 L ''
 L '[node name="Test Level 1" type="Node3D"]'
 L ''
@@ -354,10 +354,10 @@ L 'environment = SubResource("Env_Night")'
 L ''
 L '[node name="MoonLight" type="DirectionalLight3D" parent="."]'
 L 'transform = Transform3D(1, 0, 0, 0, 0.574, 0.819, 0, -0.819, 0.574, 0, 14, -16)'
-L 'light_color = Color(0.42, 0.5, 0.78, 1)'
-L 'light_energy = 0.42'
-L 'light_indirect_energy = 0.14'
-L 'light_volumetric_fog_energy = 0.25'
+L 'light_color = Color(0.4, 0.5, 0.82, 1)'
+L 'light_energy = 0.38'
+L 'light_indirect_energy = 0.12'
+L 'light_volumetric_fog_energy = 0.35'
 L 'shadow_enabled = false'
 L ''
 L "[node name=`"Moon`" type=`"MeshInstance3D`" parent=`".`"]"
@@ -392,22 +392,59 @@ for ($c = 0; $c -lt $cols; $c++) {
 }
 Write-Host "Emitted $wallIdx wall segments."
 
-# Corn decoration on ~30% of corridor-facing wall cells, each rotated by Y-axis using
-# a position-derived index (no extra rng calls) so downstream loot/battery sequence is unchanged.
+# Helper: a uniformly-scaled corn transform with a 90°-stepped Y-rotation chosen by
+# $rotIdx (0..3), positioned at ($px,0,$pz). Pure math — emits NO $rng draws.
+function CornTf($scl, $rotIdx, $px, $pz) {
+    $n = -$scl
+    switch ($rotIdx % 4) {
+        0 { return "Transform3D($scl, 0, 0, 0, $scl, 0, 0, 0, $scl, $px, 0, $pz)" }
+        1 { return "Transform3D(0, 0, $n, 0, $scl, 0, $scl, 0, 0, $px, 0, $pz)" }
+        2 { return "Transform3D($n, 0, 0, 0, $scl, 0, 0, 0, $n, $px, 0, $pz)" }
+        3 { return "Transform3D(0, 0, $scl, 0, $scl, 0, $n, 0, 0, $px, 0, $pz)" }
+    }
+}
+
+# Corn decoration on ~30% of corridor-facing wall cells. The 0.3 KEEP threshold and the
+# two $rng draws per cell ($rng.NextDouble() gate + $s) are UNCHANGED, so the downstream
+# loot/battery $rng sequence stays byte-identical. To make corn read as TALL DEAD ROWS
+# (concept hero shot) instead of lone stalks, every KEPT cell now also emits two extra
+# clump siblings — offset ALONG the cell's corridor axis (never into the path centre) at
+# fixed position-derived distances, with deterministic Y-rotation and height taper. All
+# extra geometry derives only from $s (already drawn) and (c,r) — NO new $rng calls.
 $cornIdx = 0
 foreach ($cell in $cornCells) {
     if ($rng.NextDouble() -gt 0.3) { continue }
     $p = $cell.Split(','); $c = [int]$p[0]; $r = [int]$p[1]
     $s = 1.0 + $rng.NextDouble() * 0.2
-    $ns = -$s; $cx = $xs[$c]; $cz = $zs[$r]
-    $cornTf = switch (($c + $r) % 4) {
-        0 { "Transform3D($s, 0, 0, 0, $s, 0, 0, 0, $s, $cx, 0, $cz)" }
-        1 { "Transform3D(0, 0, $ns, 0, $s, 0, $s, 0, 0, $cx, 0, $cz)" }
-        2 { "Transform3D($ns, 0, 0, 0, $s, 0, 0, 0, $ns, $cx, 0, $cz)" }
-        3 { "Transform3D(0, 0, $s, 0, $s, 0, $ns, 0, 0, $cx, 0, $cz)" }
+    $cx = $xs[$c]; $cz = $zs[$r]
+
+    # Primary stalk (unchanged placement: cell centre, rotation by (c+r)%4).
+    L "[node name=`"Corn$cornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
+    L "transform = $(CornTf $s (($c + $r) % 4) $cx $cz)"
+    L ''
+    $cornIdx++
+
+    # Two clump siblings forming a short row PARALLEL to the path edge. Offset axis is the
+    # cell's corridor axis: c odd -> corridor runs in X (offset X); else corridor runs in Z.
+    # Distances 0.85 m keep each ~0.4 m-radius cluster inside the 1.5 m corridor half-extent
+    # and clear of the perpendicular walkway. Heights taper from $s for silhouette variety.
+    $cornFacingX = ($c % 2 -eq 1)
+    $sTall = $s * 1.18                                  # one taller stalk for a ragged skyline
+    $sLow = $s * 0.86                                  # one shorter, all from the drawn $s
+    if ($cornFacingX) {
+        $axL = CornTf $sTall (($c + $r + 1) % 4) ($cx - 0.85) $cz
+        $axR = CornTf $sLow  (($c + $r + 3) % 4) ($cx + 0.85) $cz
+    }
+    else {
+        $axL = CornTf $sTall (($c + $r + 1) % 4) $cx ($cz - 0.85)
+        $axR = CornTf $sLow  (($c + $r + 3) % 4) $cx ($cz + 0.85)
     }
     L "[node name=`"Corn$cornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
-    L "transform = $cornTf"
+    L "transform = $axL"
+    L ''
+    $cornIdx++
+    L "[node name=`"Corn$cornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
+    L "transform = $axR"
     L ''
     $cornIdx++
 }
@@ -418,7 +455,7 @@ L "[node name=`"Barn`" parent=`".`" instance=ExtResource(`"9_barn`")]"
 L "transform = $(Tf 1 1 1 $barnX 0 $barnZ)"
 L ''
 L "[node name=`"Windmill`" parent=`".`" instance=ExtResource(`"8_mill`")]"
-L "transform = $(Tf 1 1 1 ($xs[0] - 3) 0 $zs[(RoomRow 2)])"
+L "transform = $(Tf 1 1 1 ($xs[0] - 4) 0 $zs[(RoomRow 2)])"
 L ''
 $scareRooms = @(@(1, 1), @(6, 4), @(1, 7), @(6, 9))
 # Each scarecrow faces a different cardinal direction (90° increments around Y).
@@ -548,6 +585,48 @@ for ($i = 0; $i -lt $placeN; $i++) {
     Battery $xs[(RoomCol $rm[0])] $zs[(RoomRow $rm[1])] (30 + $rng.Next(3) * 5)   # 30..40% per cell
 }
 Write-Host "Battery pickups: $bi"
+
+# ── Perimeter corn backdrop (DETERMINISTIC, runs AFTER all loot/battery emission) ──
+# "Lost in a cursed cornfield": ring the maze with TALL DEAD CORN pushed just OUTSIDE the
+# outer wall boundary so it reads as an endless field behind the 2.4 m walls (corn ~3.1 m
+# tall, so its tops are visible over the wall line for background depth and a boxed-in feel).
+# This loop draws ZERO $rng — it cannot affect the byte-identical loot/battery sequence above.
+# It never enters a corridor (everything sits beyond the field edge), so path centres stay clear.
+$edgeCornIdx = 0
+$xMin = $xs[0] - $xsz[0] / 2; $xMax = $xs[$cols - 1] + $xsz[$cols - 1] / 2
+$zMin = $zs[$rows - 1] - $zsz[$rows - 1] / 2; $zMax = $zs[0] + $zsz[0] / 2
+# Two staggered rows of corn outside each edge (depth via near/far offsets) for parallax.
+foreach ($band in @(1.1, 2.6)) {
+    # North & south edges: march across X at this band's |Z| offset beyond the boundary.
+    for ($c = 1; $c -lt $cols; $c += 2) {
+        if ((($c + [int]$band) % 2) -ne 0) { continue }   # deterministic thinning, ~half the columns per band
+        $px = $xs[$c]
+        $sEdge = 1.15 + (($c % 3) * 0.12)                 # 1.15..1.39 height variance from column index only
+        L "[node name=`"EdgeCorn$edgeCornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
+        L "transform = $(CornTf $sEdge ($c % 4) $px ($zMax + $band))"
+        L ''
+        $edgeCornIdx++
+        L "[node name=`"EdgeCorn$edgeCornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
+        L "transform = $(CornTf $sEdge (($c + 2) % 4) $px ($zMin - $band))"
+        L ''
+        $edgeCornIdx++
+    }
+    # West & east edges: march down Z at this band's X offset beyond the boundary.
+    for ($r = 1; $r -lt $rows; $r += 2) {
+        if ((($r + [int]$band) % 2) -ne 0) { continue }
+        $pz = $zs[$r]
+        $sEdge = 1.15 + (($r % 3) * 0.12)
+        L "[node name=`"EdgeCorn$edgeCornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
+        L "transform = $(CornTf $sEdge ($r % 4) ($xMin - $band) $pz)"
+        L ''
+        $edgeCornIdx++
+        L "[node name=`"EdgeCorn$edgeCornIdx`" parent=`".`" instance=ExtResource(`"4_corn`")]"
+        L "transform = $(CornTf $sEdge (($r + 2) % 4) ($xMax + $band) $pz)"
+        L ''
+        $edgeCornIdx++
+    }
+}
+Write-Host "Perimeter backdrop corn: $edgeCornIdx"
 
 # Monster patrol route — confined to the deep section (rows 7-9) so the monster
 # starts and stays far from the player spawn yard (row 0) during the safe opening.

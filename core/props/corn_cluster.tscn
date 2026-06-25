@@ -46,7 +46,7 @@ bump_strength = 6.0
 noise = SubResource("FNL_Foliage")
 
 [sub_resource type="StandardMaterial3D" id="Mat_Stalk"]
-albedo_color = Color(0.15, 0.2, 0.09, 1)
+albedo_color = Color(0.46, 0.41, 0.24, 1)
 albedo_texture = SubResource("NT_FoliageAlbedo")
 roughness = 0.9
 normal_enabled = true
@@ -59,7 +59,7 @@ texture_filter = 3
 texture_repeat = true
 
 [sub_resource type="StandardMaterial3D" id="Mat_Tuft"]
-albedo_color = Color(0.11, 0.16, 0.07, 1)
+albedo_color = Color(0.50, 0.45, 0.27, 1)
 albedo_texture = SubResource("NT_FoliageAlbedo")
 roughness = 0.95
 normal_enabled = true
@@ -72,8 +72,8 @@ texture_filter = 3
 texture_repeat = true
 
 [sub_resource type="StandardMaterial3D" id="Mat_Ear"]
-albedo_color = Color(0.46, 0.38, 0.16, 1)
-roughness = 0.88
+albedo_color = Color(0.52, 0.44, 0.22, 1)
+roughness = 0.92
 
 [node name="CornCluster" type="Node3D"]
 

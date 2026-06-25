@@ -71,8 +71,8 @@ seamless = true
 noise = SubResource("FNL_MetalMicro")
 
 [sub_resource type="StandardMaterial3D" id="Mat_Red"]
-albedo_color = Color(0.55, 0.1, 0.08, 1)
-roughness = 0.55
+albedo_color = Color(0.60, 0.14, 0.11, 1)
+roughness = 0.62
 roughness_texture = SubResource("NT_MetalRough")
 roughness_texture_channel = 0
 metallic = 0.1
@@ -86,12 +86,12 @@ texture_filter = 3
 texture_repeat = true
 
 [sub_resource type="StandardMaterial3D" id="Mat_DarkMetal"]
-albedo_color = Color(0.09, 0.09, 0.11, 1)
-roughness = 0.6
+albedo_color = Color(0.22, 0.16, 0.13, 1)
+roughness = 0.78
 roughness_texture = SubResource("NT_MetalRough")
 roughness_texture_channel = 0
-metallic = 0.55
-metallic_specular = 0.5
+metallic = 0.35
+metallic_specular = 0.35
 normal_enabled = true
 normal_scale = 0.5
 normal_texture = SubResource("NT_MetalNormal")
@@ -104,17 +104,17 @@ texture_repeat = true
 [sub_resource type="StandardMaterial3D" id="Mat_Headlight"]
 albedo_color = Color(1.0, 0.9, 0.6, 1)
 emission_enabled = true
-emission = Color(1.0, 0.85, 0.5, 1)
+emission = Color(1.0, 0.84, 0.48, 1)
 emission_energy_multiplier = 6.0
 
 [sub_resource type="StandardMaterial3D" id="Mat_Beacon"]
 albedo_color = Color(0.8, 0.06, 0.03, 1)
 emission_enabled = true
-emission = Color(1.0, 0.1, 0.05, 1)
-emission_energy_multiplier = 4.0
+emission = Color(1.0, 0.12, 0.05, 1)
+emission_energy_multiplier = 7.0
 
 [sub_resource type="StandardMaterial3D" id="Mat_Wood"]
-albedo_color = Color(0.35, 0.24, 0.13, 1)
+albedo_color = Color(0.38, 0.27, 0.15, 1)
 roughness = 0.9
 
 [sub_resource type="BoxShape3D" id="Shape_Body"]
@@ -203,10 +203,11 @@ surface_material_override/0 = SubResource("Mat_DarkMetal")
 [node name="Headlights" type="SpotLight3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0.9, 1.1)
 light_color = Color(1, 0.85, 0.55, 1)
-light_energy = 4.0
-spot_range = 20.0
-spot_angle = 38.0
-spot_angle_attenuation = 0.7
+light_energy = 5.0
+light_volumetric_fog_energy = 1.4
+spot_range = 24.0
+spot_angle = 30.0
+spot_angle_attenuation = 1.2
 
 [node name="WarmGlow" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.9)
@@ -218,8 +219,8 @@ shadow_enabled = false
 [node name="BeaconGlow" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -0.5)
 light_color = Color(1, 0.12, 0.05, 1)
-light_energy = 1.2
-omni_range = 6.0
+light_energy = 2.2
+omni_range = 9.0
 shadow_enabled = false
 
 [node name="CollisionBody" type="CollisionShape3D" parent="."]

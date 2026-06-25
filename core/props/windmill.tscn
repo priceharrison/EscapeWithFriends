@@ -24,18 +24,18 @@ size = Vector3(0.5, 5.5, 0.12)
 size = Vector3(5.5, 0.5, 0.12)
 
 [sub_resource type="StandardMaterial3D" id="Mat_Wood"]
-albedo_color = Color(0.25, 0.18, 0.11, 1)
+albedo_color = Color(0.12, 0.11, 0.10, 1)
 roughness = 0.9
 
 [sub_resource type="StandardMaterial3D" id="Mat_Blade"]
-albedo_color = Color(0.18, 0.14, 0.1, 1)
+albedo_color = Color(0.09, 0.085, 0.08, 1)
 roughness = 0.9
 
 [sub_resource type="StandardMaterial3D" id="Mat_Window"]
 albedo_color = Color(1.0, 0.7, 0.35, 1)
 emission_enabled = true
 emission = Color(1.0, 0.6, 0.25, 1)
-emission_energy_multiplier = 3.0
+emission_energy_multiplier = 4.5
 
 [sub_resource type="CylinderShape3D" id="Shape_Tower"]
 radius = 1.5
@@ -62,8 +62,8 @@ surface_material_override/0 = SubResource("Mat_Window")
 [node name="WindowGlow" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0, 1.8)
 light_color = Color(1.0, 0.65, 0.3, 1)
-light_energy = 0.7
-omni_range = 5.0
+light_energy = 1.0
+omni_range = 6.0
 shadow_enabled = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]

@@ -63,7 +63,7 @@ seamless = true
 noise = SubResource("FNL_GroundDetail")
 
 [sub_resource type="StandardMaterial3D" id="Mat_Dirt"]
-albedo_color = Color(0.16, 0.12, 0.08, 1)
+albedo_color = Color(0.30, 0.25, 0.18, 1)
 albedo_texture = SubResource("NT_GroundAlbedo")
 roughness = 1.0
 roughness_texture = SubResource("NT_GroundRough")
@@ -83,7 +83,7 @@ texture_filter = 3
 texture_repeat = true
 
 [sub_resource type="StandardMaterial3D" id="Mat_CrateWood"]
-albedo_color = Color(0.26, 0.17, 0.09, 1)
+albedo_color = Color(0.34, 0.24, 0.14, 1)
 albedo_texture = SubResource("NT_GroundAlbedo")
 roughness = 0.85
 normal_enabled = true
@@ -98,8 +98,8 @@ texture_repeat = true
 [sub_resource type="StandardMaterial3D" id="Mat_ZoneMarker"]
 albedo_color = Color(0.05, 0.7, 0.2, 1)
 emission_enabled = true
-emission = Color(0.0, 0.45, 0.12, 1)
-emission_energy_multiplier = 0.4
+emission = Color(0.05, 0.55, 0.15, 1)
+emission_energy_multiplier = 0.9
 roughness = 0.5
 
 [sub_resource type="StandardMaterial3D" id="Mat_Moon"]
@@ -107,7 +107,7 @@ shading_mode = 0
 albedo_color = Color(0.85, 0.88, 1.0, 1)
 emission_enabled = true
 emission = Color(0.8, 0.85, 1.0, 1)
-emission_energy_multiplier = 2.0
+emission_energy_multiplier = 3.2
 
 [sub_resource type="BoxMesh" id="BoxMesh_unit"]
 size = Vector3(1, 1, 1)
@@ -122,18 +122,18 @@ size = Vector3(6, 3, 6)
 size = Vector3(6, 0.02, 6)
 
 [sub_resource type="SphereMesh" id="SphereMesh_moon"]
-radius = 3.0
-height = 6.0
+radius = 4.0
+height = 8.0
 
 [sub_resource type="Environment" id="Env_Night"]
 background_mode = 1
-background_color = Color(0.01, 0.014, 0.028, 1)
+background_color = Color(0.008, 0.012, 0.024, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0.05, 0.06, 0.1, 1)
-ambient_light_energy = 0.22
+ambient_light_color = Color(0.04, 0.055, 0.1, 1)
+ambient_light_energy = 0.18
 tonemap_mode = 4
-tonemap_exposure = 1.35
-tonemap_white = 4.5
+tonemap_exposure = 1.25
+tonemap_white = 5.0
 ssao_enabled = true
 ssao_radius = 0.5
 ssao_intensity = 1.0
@@ -144,38 +144,38 @@ ssao_sharpness = 0.98
 ssil_enabled = false
 glow_enabled = true
 glow_normalized = false
-glow_intensity = 0.55
+glow_intensity = 0.7
 glow_strength = 1.0
-glow_bloom = 0.05
+glow_bloom = 0.1
 glow_blend_mode = 1
-glow_hdr_threshold = 1.1
+glow_hdr_threshold = 1.0
 glow_hdr_scale = 2.0
 glow_hdr_luminance_cap = 12.0
 fog_enabled = true
 fog_mode = 0
-fog_light_color = Color(0.02, 0.03, 0.06, 1)
-fog_light_energy = 0.15
+fog_light_color = Color(0.045, 0.06, 0.085, 1)
+fog_light_energy = 0.3
 fog_sun_scatter = 0.0
-fog_density = 0.006
-fog_aerial_perspective = 0.0
-fog_sky_affect = 1.0
+fog_density = 0.045
+fog_aerial_perspective = 0.5
+fog_sky_affect = 0.7
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.020
-volumetric_fog_albedo = Color(0.62, 0.68, 0.8, 1)
+volumetric_fog_density = 0.028
+volumetric_fog_albedo = Color(0.5, 0.58, 0.72, 1)
 volumetric_fog_emission = Color(0.01, 0.015, 0.03, 1)
 volumetric_fog_emission_energy = 0.0
 volumetric_fog_gi_inject = 0.1
-volumetric_fog_anisotropy = 0.3
-volumetric_fog_length = 36.0
+volumetric_fog_anisotropy = 0.45
+volumetric_fog_length = 32.0
 volumetric_fog_detail_spread = 2.0
-volumetric_fog_ambient_inject = 0.05
+volumetric_fog_ambient_inject = 0.08
 volumetric_fog_sky_affect = 0.4
 volumetric_fog_temporal_reprojection_enabled = true
 volumetric_fog_temporal_reprojection_amount = 0.9
 adjustment_enabled = true
-adjustment_brightness = 1.15
-adjustment_contrast = 1.08
-adjustment_saturation = 0.85
+adjustment_brightness = 1.12
+adjustment_contrast = 1.18
+adjustment_saturation = 0.8
 
 [node name="Test Level 1" type="Node3D"]
 
@@ -184,10 +184,10 @@ environment = SubResource("Env_Night")
 
 [node name="MoonLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.574, 0.819, 0, -0.819, 0.574, 0, 14, -16)
-light_color = Color(0.42, 0.5, 0.78, 1)
-light_energy = 0.42
-light_indirect_energy = 0.14
-light_volumetric_fog_energy = 0.25
+light_color = Color(0.4, 0.5, 0.82, 1)
+light_energy = 0.38
+light_indirect_energy = 0.12
+light_volumetric_fog_energy = 0.35
 shadow_enabled = false
 
 [node name="Moon" type="MeshInstance3D" parent="."]
@@ -728,52 +728,142 @@ transform = Transform3D(0.6, 0, 0, 0, 2.4, 0, 0, 0, 0.6, 14.4, 1.2, -43.9)
 transform = Transform3D(0, 0, -1.11903577526986, 0, 1.11903577526986, 0, 1.11903577526986, 0, 0, -14.4, 0, -20.5)
 
 [node name="Corn1" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, 1.10400456409157, 0, 1.10400456409157, 0, -1.10400456409157, 0, 0, -14.4, 0, -31.3)
+transform = Transform3D(-1.32046221481844, 0, 0, 0, 1.32046221481844, 0, 0, 0, -1.32046221481844, -14.4, 0, -21.35)
 
 [node name="Corn2" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, -1.19629684323273, 0, 1.19629684323273, 0, 1.19629684323273, 0, 0, -9, 0, -29.5)
+transform = Transform3D(0.962370766732083, 0, 0, 0, 0.962370766732083, 0, 0, 0, 0.962370766732083, -14.4, 0, -19.65)
 
 [node name="Corn3" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, 1.08313287919533, 0, 1.08313287919533, 0, -1.08313287919533, 0, 0, -7.2, 0, -38.5)
+transform = Transform3D(0, 0, 1.10400456409157, 0, 1.10400456409157, 0, -1.10400456409157, 0, 0, -14.4, 0, -31.3)
 
 [node name="Corn4" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, -1.03299910083087, 0, 1.03299910083087, 0, 1.03299910083087, 0, 0, -5.4, 0, -4.3)
+transform = Transform3D(1.30272538562805, 0, 0, 0, 1.30272538562805, 0, 0, 0, 1.30272538562805, -14.4, 0, -32.15)
 
 [node name="Corn5" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, 1.08668059459267, 0, 1.08668059459267, 0, -1.08668059459267, 0, 0, -5.4, 0, -43.9)
+transform = Transform3D(-0.949443925118746, 0, 0, 0, 0.949443925118746, 0, 0, 0, -0.949443925118746, -14.4, 0, -30.45)
 
 [node name="Corn6" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, 1.10364791057242, 0, 1.10364791057242, 0, -1.10364791057242, 0, 0, 3.6, 0, -20.5)
+transform = Transform3D(0, 0, -1.19629684323273, 0, 1.19629684323273, 0, 1.19629684323273, 0, 0, -9, 0, -29.5)
 
 [node name="Corn7" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, -1.19294112361639, 0, 1.19294112361639, 0, 1.19294112361639, 0, 0, 5.4, 0, -7.9)
+transform = Transform3D(-1.41163027501462, 0, 0, 0, 1.41163027501462, 0, 0, 0, -1.41163027501462, -9.85, 0, -29.5)
 
 [node name="Corn8" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, 1.0777301187989, 0, 1.0777301187989, 0, -1.0777301187989, 0, 0, 5.4, 0, -25.9)
+transform = Transform3D(1.02881528518014, 0, 0, 0, 1.02881528518014, 0, 0, 0, 1.02881528518014, -8.15, 0, -29.5)
 
 [node name="Corn9" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, -1.03590289607453, 0, 1.03590289607453, 0, 1.03590289607453, 0, 0, 7.2, 0, -27.7)
+transform = Transform3D(0, 0, 1.08313287919533, 0, 1.08313287919533, 0, -1.08313287919533, 0, 0, -7.2, 0, -38.5)
 
 [node name="Corn10" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, -1.00221677199109, 0, 1.00221677199109, 0, 1.00221677199109, 0, 0, 9, 0, -11.5)
+transform = Transform3D(1.27809679745049, 0, 0, 0, 1.27809679745049, 0, 0, 0, 1.27809679745049, -7.2, 0, -39.35)
 
 [node name="Corn11" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, 1.15119261143319, 0, 1.15119261143319, 0, -1.15119261143319, 0, 0, 9, 0, -15.1)
+transform = Transform3D(-0.931494276107985, 0, 0, 0, 0.931494276107985, 0, 0, 0, -0.931494276107985, -7.2, 0, -37.65)
 
 [node name="Corn12" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, 1.16313455047232, 0, 1.16313455047232, 0, -1.16313455047232, 0, 0, 12.6, 0, -4.3)
+transform = Transform3D(0, 0, -1.03299910083087, 0, 1.03299910083087, 0, 1.03299910083087, 0, 0, -5.4, 0, -4.3)
 
 [node name="Corn13" parent="." instance=ExtResource("4_corn")]
-transform = Transform3D(0, 0, -1.13909223011653, 0, 1.13909223011653, 0, 1.13909223011653, 0, 0, 14.4, 0, -20.5)
+transform = Transform3D(-1.21893893898043, 0, 0, 0, 1.21893893898043, 0, 0, 0, -1.21893893898043, -6.25, 0, -4.3)
 
 [node name="Corn14" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0.888379226714549, 0, 0, 0, 0.888379226714549, 0, 0, 0, 0.888379226714549, -4.55, 0, -4.3)
+
+[node name="Corn15" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.08668059459267, 0, 1.08668059459267, 0, -1.08668059459267, 0, 0, -5.4, 0, -43.9)
+
+[node name="Corn16" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(1.28228310161935, 0, 0, 0, 1.28228310161935, 0, 0, 0, 1.28228310161935, -6.25, 0, -43.9)
+
+[node name="Corn17" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-0.934545311349698, 0, 0, 0, 0.934545311349698, 0, 0, 0, -0.934545311349698, -4.55, 0, -43.9)
+
+[node name="Corn18" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.10364791057242, 0, 1.10364791057242, 0, -1.10364791057242, 0, 0, 3.6, 0, -20.5)
+
+[node name="Corn19" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(1.30230453447546, 0, 0, 0, 1.30230453447546, 0, 0, 0, 1.30230453447546, 3.6, 0, -21.35)
+
+[node name="Corn20" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-0.949137203092285, 0, 0, 0, 0.949137203092285, 0, 0, 0, -0.949137203092285, 3.6, 0, -19.65)
+
+[node name="Corn21" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.19294112361639, 0, 1.19294112361639, 0, 1.19294112361639, 0, 0, 5.4, 0, -7.9)
+
+[node name="Corn22" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-1.40767052586734, 0, 0, 0, 1.40767052586734, 0, 0, 0, -1.40767052586734, 4.55, 0, -7.9)
+
+[node name="Corn23" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(1.02592936631009, 0, 0, 0, 1.02592936631009, 0, 0, 0, 1.02592936631009, 6.25, 0, -7.9)
+
+[node name="Corn24" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.0777301187989, 0, 1.0777301187989, 0, -1.0777301187989, 0, 0, 5.4, 0, -25.9)
+
+[node name="Corn25" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(1.2717215401827, 0, 0, 0, 1.2717215401827, 0, 0, 0, 1.2717215401827, 4.55, 0, -25.9)
+
+[node name="Corn26" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-0.926847902167052, 0, 0, 0, 0.926847902167052, 0, 0, 0, -0.926847902167052, 6.25, 0, -25.9)
+
+[node name="Corn27" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.03590289607453, 0, 1.03590289607453, 0, 1.03590289607453, 0, 0, 7.2, 0, -27.7)
+
+[node name="Corn28" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-1.22236541736795, 0, 0, 0, 1.22236541736795, 0, 0, 0, -1.22236541736795, 7.2, 0, -28.55)
+
+[node name="Corn29" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0.890876490624098, 0, 0, 0, 0.890876490624098, 0, 0, 0, 0.890876490624098, 7.2, 0, -26.85)
+
+[node name="Corn30" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.00221677199109, 0, 1.00221677199109, 0, 1.00221677199109, 0, 0, 9, 0, -11.5)
+
+[node name="Corn31" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-1.18261579094949, 0, 0, 0, 1.18261579094949, 0, 0, 0, -1.18261579094949, 8.15, 0, -11.5)
+
+[node name="Corn32" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0.86190642391234, 0, 0, 0, 0.86190642391234, 0, 0, 0, 0.86190642391234, 9.85, 0, -11.5)
+
+[node name="Corn33" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15119261143319, 0, 1.15119261143319, 0, -1.15119261143319, 0, 0, 9, 0, -15.1)
+
+[node name="Corn34" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(1.35840728149116, 0, 0, 0, 1.35840728149116, 0, 0, 0, 1.35840728149116, 8.15, 0, -15.1)
+
+[node name="Corn35" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-0.990025645832543, 0, 0, 0, 0.990025645832543, 0, 0, 0, -0.990025645832543, 9.85, 0, -15.1)
+
+[node name="Corn36" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.16313455047232, 0, 1.16313455047232, 0, -1.16313455047232, 0, 0, 12.6, 0, -4.3)
+
+[node name="Corn37" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(1.37249876955734, 0, 0, 0, 1.37249876955734, 0, 0, 0, 1.37249876955734, 11.75, 0, -4.3)
+
+[node name="Corn38" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-1.00029571340619, 0, 0, 0, 1.00029571340619, 0, 0, 0, -1.00029571340619, 13.45, 0, -4.3)
+
+[node name="Corn39" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.13909223011653, 0, 1.13909223011653, 0, 1.13909223011653, 0, 0, 14.4, 0, -20.5)
+
+[node name="Corn40" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-1.3441288315375, 0, 0, 0, 1.3441288315375, 0, 0, 0, -1.3441288315375, 14.4, 0, -21.35)
+
+[node name="Corn41" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0.979619317900212, 0, 0, 0, 0.979619317900212, 0, 0, 0, 0.979619317900212, 14.4, 0, -19.65)
+
+[node name="Corn42" parent="." instance=ExtResource("4_corn")]
 transform = Transform3D(0, 0, -1.05591899326812, 0, 1.05591899326812, 0, 1.05591899326812, 0, 0, 14.4, 0, -42.1)
+
+[node name="Corn43" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(-1.24598441205639, 0, 0, 0, 1.24598441205639, 0, 0, 0, -1.24598441205639, 14.4, 0, -42.95)
+
+[node name="Corn44" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0.908090334210587, 0, 0, 0, 0.908090334210587, 0, 0, 0, 0.908090334210587, 14.4, 0, -41.25)
 
 [node name="Barn" parent="." instance=ExtResource("9_barn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0, -27.7)
 
 [node name="Windmill" parent="." instance=ExtResource("8_mill")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.4, 0, -13.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.4, 0, -13.3)
 
 [node name="Scarecrow0" parent="." instance=ExtResource("5_scare")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -9.7)
@@ -865,27 +955,27 @@ surface_material_override/0 = SubResource("Mat_CrateWood")
 shape = SubResource("BoxShape_unit")
 
 [node name="Money0" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -20.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -6.1)
 value = 1000
 
 [node name="Money1" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -6.1)
 value = 1100
 
 [node name="Money2" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -13.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -20.5)
 value = 800
 
 [node name="Money3" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -13.3)
 value = 1000
 
 [node name="Money4" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -31.3)
 value = 1100
 
 [node name="Money5" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -31.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6.1)
 value = 1400
 
 [node name="Money6" parent="." instance=ExtResource("10_money")]
@@ -995,6 +1085,234 @@ charge = 35
 [node name="Battery4" parent="." instance=ExtResource("13_battery")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -24.1)
 charge = 30
+
+[node name="EdgeCorn0" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -12.6, 0, -2.9)
+
+[node name="EdgeCorn1" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -12.6, 0, -45.3)
+
+[node name="EdgeCorn2" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, -9, 0, -2.9)
+
+[node name="EdgeCorn3" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, -9, 0, -45.3)
+
+[node name="EdgeCorn4" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, -5.4, 0, -2.9)
+
+[node name="EdgeCorn5" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, -5.4, 0, -45.3)
+
+[node name="EdgeCorn6" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -1.8, 0, -2.9)
+
+[node name="EdgeCorn7" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -1.8, 0, -45.3)
+
+[node name="EdgeCorn8" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 1.8, 0, -2.9)
+
+[node name="EdgeCorn9" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 1.8, 0, -45.3)
+
+[node name="EdgeCorn10" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, 5.4, 0, -2.9)
+
+[node name="EdgeCorn11" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, 5.4, 0, -45.3)
+
+[node name="EdgeCorn12" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, 9, 0, -2.9)
+
+[node name="EdgeCorn13" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, 9, 0, -45.3)
+
+[node name="EdgeCorn14" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 12.6, 0, -2.9)
+
+[node name="EdgeCorn15" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 12.6, 0, -45.3)
+
+[node name="EdgeCorn16" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -15.8, 0, -6.1)
+
+[node name="EdgeCorn17" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, 15.8, 0, -6.1)
+
+[node name="EdgeCorn18" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, -15.8, 0, -9.7)
+
+[node name="EdgeCorn19" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 15.8, 0, -9.7)
+
+[node name="EdgeCorn20" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, -15.8, 0, -13.3)
+
+[node name="EdgeCorn21" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, 15.8, 0, -13.3)
+
+[node name="EdgeCorn22" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -15.8, 0, -16.9)
+
+[node name="EdgeCorn23" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, 15.8, 0, -16.9)
+
+[node name="EdgeCorn24" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, -15.8, 0, -20.5)
+
+[node name="EdgeCorn25" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 15.8, 0, -20.5)
+
+[node name="EdgeCorn26" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, -15.8, 0, -24.1)
+
+[node name="EdgeCorn27" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, 15.8, 0, -24.1)
+
+[node name="EdgeCorn28" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -15.8, 0, -27.7)
+
+[node name="EdgeCorn29" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, 15.8, 0, -27.7)
+
+[node name="EdgeCorn30" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, -15.8, 0, -31.3)
+
+[node name="EdgeCorn31" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 15.8, 0, -31.3)
+
+[node name="EdgeCorn32" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, -15.8, 0, -34.9)
+
+[node name="EdgeCorn33" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, 15.8, 0, -34.9)
+
+[node name="EdgeCorn34" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -15.8, 0, -38.5)
+
+[node name="EdgeCorn35" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, 15.8, 0, -38.5)
+
+[node name="EdgeCorn36" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, -15.8, 0, -42.1)
+
+[node name="EdgeCorn37" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 15.8, 0, -42.1)
+
+[node name="EdgeCorn38" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -12.6, 0, -1.4)
+
+[node name="EdgeCorn39" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -12.6, 0, -46.8)
+
+[node name="EdgeCorn40" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, -9, 0, -1.4)
+
+[node name="EdgeCorn41" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, -9, 0, -46.8)
+
+[node name="EdgeCorn42" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, -5.4, 0, -1.4)
+
+[node name="EdgeCorn43" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, -5.4, 0, -46.8)
+
+[node name="EdgeCorn44" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -1.8, 0, -1.4)
+
+[node name="EdgeCorn45" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -1.8, 0, -46.8)
+
+[node name="EdgeCorn46" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 1.8, 0, -1.4)
+
+[node name="EdgeCorn47" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 1.8, 0, -46.8)
+
+[node name="EdgeCorn48" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, 5.4, 0, -1.4)
+
+[node name="EdgeCorn49" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, 5.4, 0, -46.8)
+
+[node name="EdgeCorn50" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, 9, 0, -1.4)
+
+[node name="EdgeCorn51" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, 9, 0, -46.8)
+
+[node name="EdgeCorn52" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 12.6, 0, -1.4)
+
+[node name="EdgeCorn53" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 12.6, 0, -46.8)
+
+[node name="EdgeCorn54" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -17.3, 0, -6.1)
+
+[node name="EdgeCorn55" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, 17.3, 0, -6.1)
+
+[node name="EdgeCorn56" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, -17.3, 0, -9.7)
+
+[node name="EdgeCorn57" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 17.3, 0, -9.7)
+
+[node name="EdgeCorn58" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, -17.3, 0, -13.3)
+
+[node name="EdgeCorn59" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, 17.3, 0, -13.3)
+
+[node name="EdgeCorn60" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -17.3, 0, -16.9)
+
+[node name="EdgeCorn61" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, 17.3, 0, -16.9)
+
+[node name="EdgeCorn62" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, -17.3, 0, -20.5)
+
+[node name="EdgeCorn63" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 17.3, 0, -20.5)
+
+[node name="EdgeCorn64" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, -17.3, 0, -24.1)
+
+[node name="EdgeCorn65" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, 17.3, 0, -24.1)
+
+[node name="EdgeCorn66" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, -17.3, 0, -27.7)
+
+[node name="EdgeCorn67" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, 17.3, 0, -27.7)
+
+[node name="EdgeCorn68" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, -17.3, 0, -31.3)
+
+[node name="EdgeCorn69" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, 17.3, 0, -31.3)
+
+[node name="EdgeCorn70" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.39, 0, 1.39, 0, 1.39, 0, 0, -17.3, 0, -34.9)
+
+[node name="EdgeCorn71" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.39, 0, 1.39, 0, -1.39, 0, 0, 17.3, 0, -34.9)
+
+[node name="EdgeCorn72" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.27, 0, 1.27, 0, -1.27, 0, 0, -17.3, 0, -38.5)
+
+[node name="EdgeCorn73" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.27, 0, 1.27, 0, 1.27, 0, 0, 17.3, 0, -38.5)
+
+[node name="EdgeCorn74" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, -1.15, 0, 1.15, 0, 1.15, 0, 0, -17.3, 0, -42.1)
+
+[node name="EdgeCorn75" parent="." instance=ExtResource("4_corn")]
+transform = Transform3D(0, 0, 1.15, 0, 1.15, 0, -1.15, 0, 0, 17.3, 0, -42.1)
 
 [node name="Tractor" parent="." instance=ExtResource("6_tractor")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -1.8, 0, -9.7)

@@ -9,9 +9,9 @@ size = Vector3(1.2, 0.2, 1.2)
 size = Vector3(1.2, 1.4, 0.08)
 
 [sub_resource type="StandardMaterial3D" id="Mat_Cage"]
-albedo_color = Color(0.18, 0.18, 0.2, 1)
-metallic = 0.6
-roughness = 0.5
+albedo_color = Color(0.13, 0.14, 0.17, 1)
+metallic = 0.65
+roughness = 0.55
 
 [sub_resource type="BoxShape3D" id="Shape_Zone"]
 size = Vector3(2.6, 3.0, 2.6)
@@ -52,3 +52,10 @@ pixel_size = 0.0025
 modulate = Color(0.6, 0.9, 1, 1)
 outline_size = 18
 text = "[E]"
+
+[node name="CageGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.5)
+light_color = Color(0.45, 0.6, 0.75, 1)
+light_energy = 0.4
+omni_range = 4.0
+shadow_enabled = false
