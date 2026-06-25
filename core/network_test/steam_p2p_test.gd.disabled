@@ -1,0 +1,100 @@
+extends Control
+## Steam P2P smoke test (Development Roadmap M0, test #1).
+##
+## Two running instances of this scene (on two different Steam accounts --
+## see project README for why one account isn't enough to test this) should
+## be able to:
+##   1. Initialize Steam (handled by the NetworkManager autoload)
+##   2. One instance creates a lobby; the other joins it by typing in the ID
+##   3. Both can send a test packet to the lobby and see it logged
+##
+## This is throwaway test UI, not production code -- the real lobby flow
+## (Steam friends overlay invites, ready-up, etc.) is a Roadmap M2/ui/lobby
+## task. See Networking Architecture document section 3.
+
+@onready var status_label: Label = %StatusLabel
+@onready var create_lobby_button: Button = %CreateLobbyButton
+@onready var lobby_id_input: LineEdit = %LobbyIdInput
+@onready var join_lobby_button: Button = %JoinLobbyButton
+@onready var send_packet_button: Button = %SendPacketButton
+@onready var log_label: RichTextLabel = %LogLabel
+
+
+func _ready() -> void:
+	create_lobby_button.pressed.connect(_on_create_lobby_pressed)
+	join_lobby_button.pressed.connect(_on_join_lobby_pressed)
+	send_packet_button.pressed.connect(_on_send_packet_pressed)
+
+	NetworkManager.steam_ready.connect(_on_steam_ready)
+	NetworkManager.lobby_created.connect(_on_lobby_ready)
+	NetworkManager.lobby_joined.connect(_on_lobby_ready)
+	NetworkManager.lobby_join_failed.connect(_on_lobby_join_failed)
+	NetworkManager.player_joined.connect(_on_player_joined)
+	NetworkManager.player_left.connect(_on_player_left)
+	NetworkManager.packet_received.connect(_on_packet_received)
+
+	# Steam may have already finished initializing before this scene's
+	# _ready() ran (NetworkManager is an autoload, so it initializes first).
+	if NetworkManager.steam_initialized:
+		_on_steam_ready(true)
+
+
+func _on_steam_ready(success: bool) -> void:
+	if success:
+		status_label.text = "Steam ready as %s (SteamID %s)" % [NetworkManager.steam_username, NetworkManager.steam_id]
+		_log("Steam initialized.")
+	else:
+		status_label.text = "Steam failed to initialize -- is the Steam client running, and is steam_appid.txt present next to the project?"
+		_log("[color=red]Steam failed to initialize.[/color]")
+
+
+func _on_create_lobby_pressed() -> void:
+	_log("Creating lobby...")
+	NetworkManager.create_lobby()
+
+
+func _on_join_lobby_pressed() -> void:
+	var target_id_text: String = lobby_id_input.text.strip_edges()
+	if not target_id_text.is_valid_int():
+		_log("[color=red]Enter a numeric Lobby ID to join.[/color]")
+		return
+	_log("Joining lobby %s..." % target_id_text)
+	NetworkManager.join_lobby(int(target_id_text))
+
+
+func _on_lobby_ready(lobby_id: int) -> void:
+	status_label.text = "In lobby %s as %s" % [lobby_id, NetworkManager.steam_username]
+	send_packet_button.disabled = false
+	_log("Lobby ready: %s. Share this ID with the other instance so it can join." % lobby_id)
+
+
+func _on_lobby_join_failed(reason: String) -> void:
+	_log("[color=red]%s[/color]" % reason)
+
+
+func _on_player_joined(_steam_id: int, steam_name: String) -> void:
+	_log("%s joined the lobby." % steam_name)
+
+
+func _on_player_left(_steam_id: int, steam_name: String) -> void:
+	_log("%s left the lobby." % steam_name)
+
+
+func _on_send_packet_pressed() -> void:
+	var payload: Dictionary = {
+		"type": "ping",
+		"from_name": NetworkManager.steam_username,
+		"time_msec": Time.get_ticks_msec(),
+	}
+	NetworkManager.send_p2p_packet(0, payload)
+	_log("Sent: %s" % payload)
+
+
+func _on_packet_received(sender_id: int, data: Dictionary) -> void:
+	var sender_name: String = Steam.getFriendPersonaName(sender_id)
+	_log("[color=green]Received from %s: %s[/color]" % [sender_name, data])
+
+
+func _log(message: String) -> void:
+	log_label.append_text(message + "\n")
+	print("[SteamP2PTest] %s" % message)

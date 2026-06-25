@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://ambientaudio01"]
+
+[ext_resource type="Script" path="res://core/audio/ambient_audio.gd" id="1_ambient"]
+
+[node name="AmbientAudio" type="Node"]
+script = ExtResource("1_ambient")
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+volume_db = -14.0
+
+[node name="Farm" type="AudioStreamPlayer" parent="."]
+volume_db = -18.0
+
+[node name="Rustle" type="AudioStreamPlayer" parent="."]
+volume_db = -12.0

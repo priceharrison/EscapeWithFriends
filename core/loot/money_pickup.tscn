@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://moneypickup01"]
+
+[ext_resource type="Script" path="res://core/loot/money_pickup.gd" id="1_money"]
+
+[sub_resource type="BoxMesh" id="Mesh_Cash"]
+size = Vector3(0.5, 0.16, 0.34)
+
+[sub_resource type="BoxMesh" id="Mesh_Bag"]
+size = Vector3(0.34, 0.34, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cash"]
+albedo_color = Color(0.1, 0.7, 0.28, 1)
+emission_enabled = true
+emission = Color(0.05, 0.6, 0.2, 1)
+emission_energy_multiplier = 1.6
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_Bag"]
+albedo_color = Color(0.55, 0.46, 0.26, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="Shape_Pickup"]
+size = Vector3(0.8, 0.7, 0.7)
+
+[node name="MoneyPickup" type="Area3D"]
+script = ExtResource("1_money")
+
+[node name="Cash" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.1, 0)
+mesh = SubResource("Mesh_Cash")
+surface_material_override/0 = SubResource("Mat_Cash")
+
+[node name="Bag" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.17, 0)
+mesh = SubResource("Mesh_Bag")
+surface_material_override/0 = SubResource("Mat_Bag")
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+light_color = Color(0.2, 1.0, 0.4, 1)
+light_energy = 0.18
+omni_range = 1.4
+shadow_enabled = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+shape = SubResource("Shape_Pickup")

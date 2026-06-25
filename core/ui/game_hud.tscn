@@ -1,0 +1,72 @@
+[gd_scene load_steps=3 format=3 uid="uid://gamehud01"]
+
+[ext_resource type="Script" path="res://core/ui/game_hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="Style_BatFill"]
+bg_color = Color(0.4, 1.0, 0.55, 1)
+
+[node name="GameHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 26.0
+offset_top = 18.0
+offset_right = 360.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 28
+text = "ESCAPE CHAIN"
+
+[node name="Power" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 56.0
+offset_right = 360.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 24
+text = "[ ]  Restore Power"
+
+[node name="Fuel" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 86.0
+offset_right = 360.0
+offset_bottom = 114.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 24
+text = "[ ]  Supply Fuel"
+
+[node name="Gate" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 116.0
+offset_right = 360.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 24
+text = "[ ]  Release Exit Gate"
+
+[node name="Loot" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 158.0
+offset_right = 420.0
+offset_bottom = 186.0
+theme_override_colors/font_color = Color(0.4, 1.0, 0.55, 1)
+theme_override_font_sizes/font_size = 22
+text = "SECURED LOOT: $0"
+
+[node name="Battery" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 206.0
+offset_right = 360.0
+offset_bottom = 234.0
+theme_override_colors/font_color = Color(0.4, 1.0, 0.55, 1)
+theme_override_font_sizes/font_size = 22
+text = "BATTERY  100%"
+
+[node name="BatteryBar" type="ProgressBar" parent="."]
+offset_left = 28.0
+offset_top = 236.0
+offset_right = 240.0
+offset_bottom = 254.0
+value = 100.0
+show_percentage = false
+theme_override_styles/fill = SubResource("Style_BatFill")

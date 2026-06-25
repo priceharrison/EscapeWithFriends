@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://closeablegate01"]
+
+[ext_resource type="Script" path="res://core/props/closeable_gate.gd" id="1_gate"]
+
+[sub_resource type="BoxMesh" id="Mesh_Post"]
+size = Vector3(0.18, 2.2, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wood"]
+albedo_color = Color(0.32, 0.22, 0.12, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="Mesh_Panel"]
+size = Vector3(2.8, 1.9, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape_Panel"]
+size = Vector3(2.8, 1.9, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape_Zone"]
+size = Vector3(3.2, 2.6, 2.4)
+
+[node name="CloseableGate" type="Node3D"]
+script = ExtResource("1_gate")
+
+[node name="PostL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 1.1, 0)
+mesh = SubResource("Mesh_Post")
+surface_material_override/0 = SubResource("Mat_Wood")
+
+[node name="PostR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 1.1, 0)
+mesh = SubResource("Mesh_Post")
+surface_material_override/0 = SubResource("Mat_Wood")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Mesh" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+mesh = SubResource("Mesh_Panel")
+surface_material_override/0 = SubResource("Mat_Wood")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+shape = SubResource("Shape_Panel")
+
+[node name="Zone" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_Zone")
+
+[node name="Prompt" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+billboard = 1
+no_depth_test = true
+fixed_size = true
+pixel_size = 0.0025
+modulate = Color(1, 0.95, 0.8, 1)
+outline_size = 18
+text = "[E]"

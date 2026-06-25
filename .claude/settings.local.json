@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls -la \"C:\\\\Users\\\\benja\\\\OneDOne\\\\Documents\\\\escape-with-friends-updated\\\\data\")",
+      "PowerShell(& \"C:\\\\Users\\\\benja\\\\OneDrive\\\\Documents\\\\escape-with-friends-updated\\\\tools\\\\generate_maze_level.ps1\")"
+    ]
+  }
+}

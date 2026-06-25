@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3 uid="uid://recoverycage01"]
+
+[ext_resource type="Script" path="res://core/stations/recovery_cage.gd" id="1_cage"]
+
+[sub_resource type="BoxMesh" id="Mesh_Base"]
+size = Vector3(1.2, 0.2, 1.2)
+
+[sub_resource type="BoxMesh" id="Mesh_Frame"]
+size = Vector3(1.2, 1.4, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Cage"]
+albedo_color = Color(0.18, 0.18, 0.2, 1)
+metallic = 0.6
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="Shape_Zone"]
+size = Vector3(2.6, 3.0, 2.6)
+
+[sub_resource type="SphereMesh" id="Mesh_Ind"]
+radius = 0.16
+height = 0.32
+
+[node name="RecoveryCage" type="Node3D"]
+script = ExtResource("1_cage")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("Mesh_Base")
+surface_material_override/0 = SubResource("Mat_Cage")
+
+[node name="FrameBack" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.56)
+mesh = SubResource("Mesh_Frame")
+surface_material_override/0 = SubResource("Mat_Cage")
+
+[node name="Zone" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Zone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("Shape_Zone")
+
+[node name="Indicator" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.5)
+mesh = SubResource("Mesh_Ind")
+
+[node name="Prompt" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0)
+billboard = 1
+no_depth_test = true
+fixed_size = true
+pixel_size = 0.0025
+modulate = Color(0.6, 0.9, 1, 1)
+outline_size = 18
+text = "[E]"

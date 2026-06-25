@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://mazewall01"]
+
+[sub_resource type="BoxMesh" id="Mesh_Wall"]
+size = Vector3(1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FNL_Foliage"]
+noise_type = 4
+frequency = 0.05
+fractal_type = 1
+fractal_octaves = 4
+fractal_lacunarity = 2.1
+fractal_gain = 0.5
+
+[sub_resource type="NoiseTexture2D" id="NT_FoliageAlbedo"]
+width = 256
+height = 256
+generate_mipmaps = true
+seamless = true
+seamless_blend_skirt = 0.2
+noise = SubResource("FNL_Foliage")
+
+[sub_resource type="NoiseTexture2D" id="NT_FoliageNormal"]
+width = 256
+height = 256
+generate_mipmaps = true
+seamless = true
+as_normal_map = true
+bump_strength = 9.0
+noise = SubResource("FNL_Foliage")
+
+[sub_resource type="StandardMaterial3D" id="Mat_Wall"]
+albedo_color = Color(0.1, 0.15, 0.07, 1)
+albedo_texture = SubResource("NT_FoliageAlbedo")
+roughness = 1.0
+normal_enabled = true
+normal_scale = 1.8
+normal_texture = SubResource("NT_FoliageNormal")
+ao_enabled = true
+ao_texture = SubResource("NT_FoliageAlbedo")
+ao_texture_channel = 0
+ao_light_affect = 0.5
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv1_scale = Vector3(0.8, 0.8, 0.8)
+uv1_triplanar_sharpness = 1.0
+texture_filter = 3
+texture_repeat = true
+
+[sub_resource type="BoxShape3D" id="Shape_Wall"]
+size = Vector3(1, 1, 1)
+
+[node name="MazeWall" type="StaticBody3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("Mesh_Wall")
+surface_material_override/0 = SubResource("Mat_Wall")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("Shape_Wall")

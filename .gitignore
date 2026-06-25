@@ -1,0 +1,22 @@
+# Godot 4+ specific ignores
+.godot/
+.import/
+export.cfg
+export_presets.cfg
+
+# Mono-specific ignores (not used by this project, but harmless to ignore)
+.mono/
+data_*/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# GodotSteam binaries -- these are large, platform-specific, and downloaded
+# separately by each developer (see addons/godotsteam/README.md). Don't
+# commit them; do commit the .gdextension resource file once it's added.
+addons/godotsteam/*.dll
+addons/godotsteam/*.so
+addons/godotsteam/*.dylib
+addons/godotsteam/*.framework

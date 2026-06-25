@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://cornwall01"]
+
+[ext_resource type="PackedScene" uid="uid://corncluster01" path="res://core/props/corn_cluster.tscn" id="1_corn"]
+
+[sub_resource type="BoxMesh" id="Mesh_Hedge"]
+size = Vector3(6, 2.0, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_Hedge"]
+albedo_color = Color(0.09, 0.12, 0.07, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="Shape_Hedge"]
+size = Vector3(6, 2.0, 0.9)
+
+[node name="CornWall" type="StaticBody3D"]
+
+[node name="Hedge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+mesh = SubResource("Mesh_Hedge")
+surface_material_override/0 = SubResource("Mat_Hedge")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("Shape_Hedge")
+
+[node name="Corn1" parent="." instance=ExtResource("1_corn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 0)
+
+[node name="Corn2" parent="." instance=ExtResource("1_corn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0, 0)

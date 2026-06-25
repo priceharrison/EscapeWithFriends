@@ -1,0 +1,78 @@
+[gd_scene load_steps=7 format=3 uid="uid://chaser001"]
+
+[ext_resource type="Script" path="res://core/monsters/chaser.gd" id="1_chaser"]
+
+[sub_resource type="CapsuleMesh" id="Mesh_Body"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="CapsuleShape3D" id="Shape_Body"]
+radius = 0.35
+height = 1.6
+
+[sub_resource type="SphereMesh" id="Mesh_Eye"]
+radius = 0.06
+height = 0.12
+
+[sub_resource type="StandardMaterial3D" id="Mat_Body"]
+albedo_color = Color(0.04, 0.03, 0.04, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_Eyes"]
+albedo_color = Color(1, 0.1, 0, 1)
+emission_enabled = true
+emission = Color(1, 0.05, 0, 1)
+emission_energy_multiplier = 3.0
+
+[node name="Chaser" type="CharacterBody3D"]
+script = ExtResource("1_chaser")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("Mesh_Body")
+surface_material_override/0 = SubResource("Mat_Body")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 1.45, -0.3)
+mesh = SubResource("Mesh_Eye")
+surface_material_override/0 = SubResource("Mat_Eyes")
+
+[node name="EyeRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 1.45, -0.3)
+mesh = SubResource("Mesh_Eye")
+surface_material_override/0 = SubResource("Mat_Eyes")
+
+[node name="EyeGlow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -0.3)
+light_color = Color(1.0, 0.1, 0.0, 1)
+light_energy = 0.8
+omni_range = 3.0
+shadow_enabled = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape_Body")
+
+[node name="IdleGrowl" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+volume_db = -1.0
+unit_size = 5.0
+max_distance = 22.0
+
+[node name="DistantMoan" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+volume_db = -4.0
+unit_size = 16.0
+max_distance = 45.0
+
+[node name="Footsteps" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+volume_db = -2.0
+unit_size = 6.0
+max_distance = 20.0
+
+[node name="ChaseCue" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+volume_db = 1.0
+unit_size = 14.0
+max_distance = 45.0

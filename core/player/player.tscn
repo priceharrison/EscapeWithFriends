@@ -1,0 +1,70 @@
+[gd_scene load_steps=7 format=3 uid="uid://player"]
+
+[ext_resource type="Script" path="res://core/player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://core/player/stamina.gd" id="2_stamina"]
+[ext_resource type="Script" path="res://core/player/player_audio.gd" id="3_audio"]
+
+[sub_resource type="CapsuleShape3D" id="shape_stand"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="shape_crouch"]
+radius = 0.35
+height = 1.0
+
+[sub_resource type="SphereShape3D" id="shape_interact_ray"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="StandingCollider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("shape_stand")
+
+[node name="CrouchingCollider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("shape_crouch")
+disabled = true
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+
+[node name="PickupPoint" type="Marker3D" parent="Head/Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6)
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D"]
+visible = false
+light_color = Color(1, 0.91, 0.74, 1)
+light_energy = 3.8
+light_specular = 0.6
+shadow_enabled = true
+shadow_bias = 0.04
+shadow_normal_bias = 1.5
+shadow_blur = 1.2
+spot_range = 22.0
+spot_angle = 30.0
+spot_attenuation = 1.4
+spot_angle_attenuation = 0.6
+light_volumetric_fog_energy = 1.6
+light_cull_mask = 1048575
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -2.8)
+collision_mask = 1
+
+[node name="StaminaComponent" type="Node" parent="."]
+script = ExtResource("2_stamina")
+
+[node name="PlayerAudio" type="Node" parent="."]
+script = ExtResource("3_audio")
+
+[node name="Footstep" type="AudioStreamPlayer" parent="PlayerAudio"]
+
+[node name="Land" type="AudioStreamPlayer" parent="PlayerAudio"]
+volume_db = -5.0
+
+[node name="Breath" type="AudioStreamPlayer" parent="PlayerAudio"]
+volume_db = -9.0
