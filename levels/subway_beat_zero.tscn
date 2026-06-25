@@ -1,0 +1,741 @@
+[gd_scene load_steps=50 format=3 uid="uid://subway_beat_zero"]
+
+[ext_resource type="Script" path="res://core/subway/subway_coordinator.gd" id="1_coord"]
+[ext_resource type="Script" path="res://core/subway/subway_lever.gd" id="2_lever"]
+[ext_resource type="Script" path="res://core/subway/subway_cab.gd" id="3_cab"]
+[ext_resource type="PackedScene" uid="uid://player" path="res://core/player/player.tscn" id="4_player"]
+[ext_resource type="PackedScene" uid="uid://chaser001" path="res://core/monsters/chaser.tscn" id="5_chaser"]
+[ext_resource type="Script" path="res://core/subway/subway_ambience.gd" id="6_ambience"]
+
+; ── Environment ───────────────────────────────────────────────────────────────
+
+[sub_resource type="Environment" id="Env_Main"]
+background_mode = 1
+background_color = Color(0.010, 0.010, 0.014, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.44, 0.50, 0.60, 1)
+ambient_light_energy = 0.042
+fog_enabled = true
+fog_light_color = Color(0.24, 0.27, 0.34, 1)
+fog_density = 0.025
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.048
+volumetric_fog_albedo = Color(0.42, 0.46, 0.55, 1)
+volumetric_fog_length = 64.0
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 0.78
+glow_bloom = 0.12
+
+; ── Materials ─────────────────────────────────────────────────────────────────
+
+[sub_resource type="StandardMaterial3D" id="Mat_Concrete"]
+albedo_color = Color(0.18, 0.19, 0.21, 1)
+roughness = 0.94
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Floor"]
+albedo_color = Color(0.07, 0.08, 0.10, 1)
+roughness = 0.70
+metallic = 0.16
+
+[sub_resource type="StandardMaterial3D" id="Mat_Train"]
+albedo_color = Color(0.14, 0.13, 0.12, 1)
+roughness = 0.82
+metallic = 0.32
+
+[sub_resource type="StandardMaterial3D" id="Mat_Lever"]
+albedo_color = Color(0.40, 0.14, 0.05, 1)
+roughness = 0.60
+emission_enabled = true
+emission = Color(1.0, 0.45, 0.10, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Metal"]
+albedo_color = Color(0.11, 0.11, 0.13, 1)
+roughness = 0.55
+metallic = 0.72
+
+[sub_resource type="StandardMaterial3D" id="Mat_EmRed"]
+albedo_color = Color(0.78, 0.04, 0.02, 1)
+roughness = 0.50
+emission_enabled = true
+emission = Color(1.0, 0.05, 0.02, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_Warning"]
+albedo_color = Color(0.88, 0.52, 0.02, 1)
+roughness = 0.65
+emission_enabled = true
+emission = Color(1.0, 0.60, 0.04, 1)
+emission_energy_multiplier = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_DarkGlass"]
+albedo_color = Color(0.05, 0.07, 0.14, 1)
+roughness = 0.10
+metallic = 0.82
+
+; Subway tile — off-white/cream panel on lower wall, brighter than concrete to sell
+; the two-tone station identity. Slightly glossy to suggest glazed tile.
+[sub_resource type="StandardMaterial3D" id="Mat_Tile"]
+albedo_color = Color(0.66, 0.64, 0.58, 1)
+roughness = 0.62
+metallic = 0.0
+
+; Dark charcoal accent band capping the tile dado — acts as grout/wainscot frame.
+[sub_resource type="StandardMaterial3D" id="Mat_TileBand"]
+albedo_color = Color(0.06, 0.06, 0.07, 1)
+roughness = 0.88
+metallic = 0.0
+
+; ── Structural meshes and shapes ──────────────────────────────────────────────
+
+[sub_resource type="BoxMesh" id="Mesh_Floor"]
+size = Vector3(8.5, 0.5, 62.0)
+
+[sub_resource type="BoxShape3D" id="Shape_Floor"]
+size = Vector3(8.5, 0.5, 62.0)
+
+[sub_resource type="BoxMesh" id="Mesh_Wall"]
+size = Vector3(0.5, 3.8, 48.0)
+
+[sub_resource type="BoxShape3D" id="Shape_Wall"]
+size = Vector3(0.5, 3.8, 48.0)
+
+[sub_resource type="BoxMesh" id="Mesh_Ceiling"]
+size = Vector3(4.5, 0.5, 48.0)
+
+[sub_resource type="BoxShape3D" id="Shape_Ceiling"]
+size = Vector3(4.5, 0.5, 48.0)
+
+[sub_resource type="BoxMesh" id="Mesh_PlatWall"]
+size = Vector3(0.5, 3.8, 14.0)
+
+[sub_resource type="BoxShape3D" id="Shape_PlatWall"]
+size = Vector3(0.5, 3.8, 14.0)
+
+[sub_resource type="BoxMesh" id="Mesh_PlatCeiling"]
+size = Vector3(8.5, 0.5, 14.0)
+
+[sub_resource type="BoxShape3D" id="Shape_PlatCeiling"]
+size = Vector3(8.5, 0.5, 14.0)
+
+[sub_resource type="BoxMesh" id="Mesh_EndWall"]
+size = Vector3(8.5, 4.3, 0.5)
+
+[sub_resource type="BoxShape3D" id="Shape_EndWall"]
+size = Vector3(8.5, 4.3, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_Train"]
+size = Vector3(3.8, 2.6, 9.0)
+
+[sub_resource type="BoxShape3D" id="Shape_Train"]
+size = Vector3(3.8, 2.6, 9.0)
+
+; ── Detail meshes — lever ─────────────────────────────────────────────────────
+
+[sub_resource type="BoxMesh" id="Mesh_LeverPanel"]
+size = Vector3(0.55, 0.90, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_LeverHandle"]
+size = Vector3(0.10, 0.65, 0.10)
+
+[sub_resource type="BoxShape3D" id="Shape_LeverZone"]
+size = Vector3(2.2, 2.5, 2.2)
+
+[sub_resource type="BoxShape3D" id="Shape_CabZone"]
+size = Vector3(4.5, 3.0, 3.0)
+
+; ── Detail meshes — corridor (from Polish Pass 1) ─────────────────────────────
+
+[sub_resource type="BoxMesh" id="Mesh_Beam"]
+size = Vector3(4.0, 0.35, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_Pipe"]
+size = Vector3(0.18, 0.18, 48.0)
+
+[sub_resource type="BoxMesh" id="Mesh_PlatEdge"]
+size = Vector3(8.5, 0.06, 0.5)
+
+[sub_resource type="SphereMesh" id="Mesh_EmMarker"]
+radius = 0.07
+height = 0.14
+radial_segments = 6
+rings = 3
+
+[sub_resource type="BoxMesh" id="Mesh_ElecPanel"]
+size = Vector3(0.60, 1.00, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh_TrainWindow"]
+size = Vector3(1.60, 0.55, 0.14)
+
+; ── Detail meshes — visual identity pass ─────────────────────────────────────
+
+; Tile dado: 5 cm proud of the wall inner face, 1.15 m high × 48 m long.
+; Placed on both corridor walls to create the classic subway two-tone split.
+[sub_resource type="BoxMesh" id="Mesh_TileDado"]
+size = Vector3(0.05, 1.15, 48.0)
+
+; Horizontal accent strip capping the dado — acts as a dark grout cap rail.
+[sub_resource type="BoxMesh" id="Mesh_TileStrip"]
+size = Vector3(0.06, 0.06, 48.0)
+
+; Structural pilaster: 8 cm proud of wall, full 3.8 m height, 30 cm wide.
+; Spaced every ~7 m on each side (staggered L/R) for rhythm and depth.
+[sub_resource type="BoxMesh" id="Mesh_Pilaster"]
+size = Vector3(0.08, 3.8, 0.30)
+
+; Narrow-gauge floor rails running the full 62 m tunnel length.
+[sub_resource type="BoxMesh" id="Mesh_Rail"]
+size = Vector3(0.05, 0.04, 62.0)
+
+; Roof crown — slightly narrower than train body, sits on top to give a
+; stepped silhouette that reads as a vehicle rather than a plain box.
+[sub_resource type="BoxMesh" id="Mesh_TrainRoof"]
+size = Vector3(2.6, 0.25, 8.8)
+
+; Horizontal cab-stripe across the full width of the train front face.
+[sub_resource type="BoxMesh" id="Mesh_TrainStripe"]
+size = Vector3(3.8, 0.12, 0.06)
+
+; Metal bench for the platform waiting area.
+[sub_resource type="BoxMesh" id="Mesh_Bench"]
+size = Vector3(0.45, 0.45, 1.60)
+
+; =============================================================================
+
+[node name="SubwayBeatZero" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_Main")
+
+; ── Structure ─────────────────────────────────────────────────────────────────
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 17.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("Mesh_Floor")
+surface_material_override/0 = SubResource("Mat_Floor")
+cast_shadow = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("Shape_Floor")
+
+[node name="WallLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 1.9, 10.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallLeft"]
+mesh = SubResource("Mesh_Wall")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallLeft"]
+shape = SubResource("Shape_Wall")
+
+[node name="WallRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.9, 10.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="WallRight"]
+mesh = SubResource("Mesh_Wall")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WallRight"]
+shape = SubResource("Shape_Wall")
+
+[node name="Ceiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, 10.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ceiling"]
+mesh = SubResource("Mesh_Ceiling")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ceiling"]
+shape = SubResource("Shape_Ceiling")
+
+[node name="PlatWallLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.25, 1.9, 41.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PlatWallLeft"]
+mesh = SubResource("Mesh_PlatWall")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlatWallLeft"]
+shape = SubResource("Shape_PlatWall")
+
+[node name="PlatWallRight" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.25, 1.9, 41.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PlatWallRight"]
+mesh = SubResource("Mesh_PlatWall")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlatWallRight"]
+shape = SubResource("Shape_PlatWall")
+
+[node name="PlatCeiling" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05, 41.0)
+
+[node name="Mesh" type="MeshInstance3D" parent="PlatCeiling"]
+mesh = SubResource("Mesh_PlatCeiling")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlatCeiling"]
+shape = SubResource("Shape_PlatCeiling")
+
+[node name="PlatBackWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 48.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="PlatBackWall"]
+mesh = SubResource("Mesh_EndWall")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlatBackWall"]
+shape = SubResource("Shape_EndWall")
+
+[node name="TunnelBackWall" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, -14.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="TunnelBackWall"]
+mesh = SubResource("Mesh_EndWall")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TunnelBackWall"]
+shape = SubResource("Shape_EndWall")
+
+[node name="Train" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 43.5)
+
+[node name="Mesh" type="MeshInstance3D" parent="Train"]
+mesh = SubResource("Mesh_Train")
+surface_material_override/0 = SubResource("Mat_Train")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Train"]
+shape = SubResource("Shape_Train")
+
+; ── Subway tile wall identity ─────────────────────────────────────────────────
+; Tile dado sits flush against each wall's inner face (X = ±2.0), 5 cm proud.
+; Spans the full corridor length (Z = -14 to 34, matching the wall geometry).
+; TileStrip is the dark cap rail at the top of the dado (Y = 1.15–1.21).
+
+[node name="TileDado_L" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.975, 0.575, 10.0)
+mesh = SubResource("Mesh_TileDado")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="TileDado_R" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.975, 0.575, 10.0)
+mesh = SubResource("Mesh_TileDado")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="TileStrip_L" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.974, 1.18, 10.0)
+mesh = SubResource("Mesh_TileStrip")
+surface_material_override/0 = SubResource("Mat_TileBand")
+cast_shadow = 0
+
+[node name="TileStrip_R" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.974, 1.18, 10.0)
+mesh = SubResource("Mesh_TileStrip")
+surface_material_override/0 = SubResource("Mat_TileBand")
+cast_shadow = 0
+
+; ── Wall pilasters ────────────────────────────────────────────────────────────
+; Structural column features receding down the corridor. Staggered L/R so the
+; player sees them alternating — creates depth rhythm without perfect symmetry.
+; Left side: Z = 3, 10, 17, 24, 31   Right side: Z = 6, 13, 20, 27, 33
+; Tiled material — lighter face catches fluorescent light, helps monster contrast.
+
+[node name="Pilaster_L0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.960, 1.9, 3.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_L1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.960, 1.9, 10.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_L2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.960, 1.9, 17.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_L3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.960, 1.9, 24.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_L4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.960, 1.9, 31.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_R0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.960, 1.9, 6.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_R1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.960, 1.9, 13.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_R2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.960, 1.9, 20.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_R3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.960, 1.9, 27.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+[node name="Pilaster_R4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.960, 1.9, 33.0)
+mesh = SubResource("Mesh_Pilaster")
+surface_material_override/0 = SubResource("Mat_Tile")
+cast_shadow = 0
+
+; ── Floor track rails ─────────────────────────────────────────────────────────
+; Two narrow-gauge rails on the tunnel floor. Purely visual — no physics.
+; Spacing ±0.52 m gives a plausible maintenance-track gauge.
+
+[node name="TrackRailL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.02, 17.0)
+mesh = SubResource("Mesh_Rail")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+[node name="TrackRailR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.02, 17.0)
+mesh = SubResource("Mesh_Rail")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+; ── Overhead corridor detail (from Polish Pass 1) ─────────────────────────────
+
+[node name="Beam0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 8.0)
+mesh = SubResource("Mesh_Beam")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+[node name="Beam1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 15.0)
+mesh = SubResource("Mesh_Beam")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+[node name="Beam2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 22.0)
+mesh = SubResource("Mesh_Beam")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+[node name="Beam3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.625, 29.0)
+mesh = SubResource("Mesh_Beam")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+[node name="CeilPipe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.65, 3.68, 10.0)
+mesh = SubResource("Mesh_Pipe")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+; ── Floor emergency markers (from Polish Pass 1) ──────────────────────────────
+
+[node name="EmMarker_L0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.12, 8.0)
+mesh = SubResource("Mesh_EmMarker")
+surface_material_override/0 = SubResource("Mat_EmRed")
+cast_shadow = 0
+
+[node name="EmMarker_L1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.12, 16.0)
+mesh = SubResource("Mesh_EmMarker")
+surface_material_override/0 = SubResource("Mat_EmRed")
+cast_shadow = 0
+
+[node name="EmMarker_L2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.85, 0.12, 24.0)
+mesh = SubResource("Mesh_EmMarker")
+surface_material_override/0 = SubResource("Mat_EmRed")
+cast_shadow = 0
+
+[node name="EmMarker_R0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.12, 8.0)
+mesh = SubResource("Mesh_EmMarker")
+surface_material_override/0 = SubResource("Mat_EmRed")
+cast_shadow = 0
+
+[node name="EmMarker_R1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.12, 16.0)
+mesh = SubResource("Mesh_EmMarker")
+surface_material_override/0 = SubResource("Mat_EmRed")
+cast_shadow = 0
+
+[node name="EmMarker_R2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.12, 24.0)
+mesh = SubResource("Mesh_EmMarker")
+surface_material_override/0 = SubResource("Mat_EmRed")
+cast_shadow = 0
+
+; ── Signal room detail ────────────────────────────────────────────────────────
+; Panel on each wall frames the lever as a dedicated control space.
+
+[node name="ElecPanel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.94, 1.3, 0.5)
+mesh = SubResource("Mesh_ElecPanel")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+[node name="ControlPanelL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.94, 1.3, 0.5)
+mesh = SubResource("Mesh_ElecPanel")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+; ── Platform detail ───────────────────────────────────────────────────────────
+
+[node name="PlatEdgeStripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 34.0)
+mesh = SubResource("Mesh_PlatEdge")
+surface_material_override/0 = SubResource("Mat_Warning")
+cast_shadow = 0
+
+; Metal benches against the platform walls — instantly reads as transit space.
+[node name="BenchL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.725, 0.225, 38.5)
+mesh = SubResource("Mesh_Bench")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+[node name="BenchR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.725, 0.225, 38.5)
+mesh = SubResource("Mesh_Bench")
+surface_material_override/0 = SubResource("Mat_Metal")
+cast_shadow = 0
+
+; ── Train detail ──────────────────────────────────────────────────────────────
+
+; Roof crown — slightly narrower than body, gives the train a distinct stepped
+; silhouette so it reads as a vehicle, not a monolithic box.
+[node name="TrainRoof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.725, 43.5)
+mesh = SubResource("Mesh_TrainRoof")
+surface_material_override/0 = SubResource("Mat_Train")
+cast_shadow = 0
+
+; Emissive amber cab stripe across the full front face — classic livery detail,
+; makes the cab entrance unmistakable even in low light.
+[node name="TrainFrontStripe" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 38.97)
+mesh = SubResource("Mesh_TrainStripe")
+surface_material_override/0 = SubResource("Mat_Warning")
+cast_shadow = 0
+
+; Windscreen on the front face of the train (from Polish Pass 1)
+[node name="TrainWindscreen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 38.93)
+mesh = SubResource("Mesh_TrainWindow")
+surface_material_override/0 = SubResource("Mat_DarkGlass")
+cast_shadow = 0
+
+; ── Lighting ─────────────────────────────────────────────────────────────────
+
+; Train headlamp — hidden until lever, then powered up by coordinator.
+[node name="TrainHeadlamp" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 38.8)
+visible = false
+light_color = Color(0.97, 0.94, 0.88, 1)
+light_energy = 18.0
+light_volumetric_fog_energy = 4.5
+shadow_enabled = true
+spot_range = 50.0
+spot_angle = 24.0
+
+; Warm safety glow at the cab entrance — always on
+[node name="CabLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 37.5)
+light_color = Color(1.0, 0.90, 0.64, 1)
+light_energy = 3.5
+light_volumetric_fog_energy = 1.6
+omni_range = 8.0
+shadow_enabled = false
+
+; Signal room — warm amber overhead
+[node name="LightSR" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 2.0)
+light_color = Color(1.0, 0.90, 0.68, 1)
+light_energy = 1.8
+light_volumetric_fog_energy = 1.0
+omni_range = 9.0
+shadow_enabled = false
+
+; Corridor fluorescents — LightCor1 dimmed for a dark mid-section
+[node name="LightCor0" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 12.0)
+light_color = Color(0.96, 0.92, 0.82, 1)
+light_energy = 1.4
+light_volumetric_fog_energy = 0.8
+omni_range = 9.0
+shadow_enabled = false
+
+[node name="LightCor1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 20.0)
+light_color = Color(0.96, 0.92, 0.82, 1)
+light_energy = 0.60
+light_volumetric_fog_energy = 0.4
+omni_range = 8.0
+shadow_enabled = false
+
+[node name="LightCor2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 28.0)
+light_color = Color(0.96, 0.92, 0.82, 1)
+light_energy = 1.4
+light_volumetric_fog_energy = 0.8
+omni_range = 9.0
+shadow_enabled = false
+
+; Red emergency floor light at the dark mid-section
+[node name="EmLightMid" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, 20.0)
+light_color = Color(0.88, 0.07, 0.03, 1)
+light_energy = 0.75
+light_volumetric_fog_energy = 0.5
+omni_range = 5.5
+shadow_enabled = false
+
+; Dim warm work-lamp at the monster's spawn (Z=-10).
+; Creates an eerie backlit glow at the tunnel's dark end — visible before the
+; lever is pulled, implies something is back there. Also rim-lights the monster
+; body as it starts moving, making the silhouette readable on its first steps.
+[node name="MonsterLairLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -10.0)
+light_color = Color(0.68, 0.52, 0.28, 1)
+light_energy = 0.80
+light_volumetric_fog_energy = 0.4
+omni_range = 10.0
+shadow_enabled = false
+
+; ── Signage ───────────────────────────────────────────────────────────────────
+
+[node name="SignRelay" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 2.5)
+text = "SIGNAL RELAY CONTROL
+[E] to activate maintenance train"
+billboard = 1
+no_depth_test = false
+fixed_size = false
+pixel_size = 0.006
+modulate = Color(0.82, 0.78, 0.62, 1.0)
+outline_size = 10
+
+[node name="SignDanger" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.1, 0.5)
+text = "HIGH VOLTAGE — AUTHORIZED ACCESS ONLY"
+billboard = 1
+no_depth_test = false
+fixed_size = false
+pixel_size = 0.005
+modulate = Color(1.0, 0.76, 0.18, 1.0)
+outline_size = 8
+
+[node name="SignDirection" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 22.0)
+text = ">>  MAINTENANCE CAB"
+billboard = 1
+no_depth_test = false
+fixed_size = false
+pixel_size = 0.007
+modulate = Color(0.80, 0.76, 0.58, 1.0)
+outline_size = 10
+
+[node name="SignPlatform" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 35.2)
+text = "PLATFORM 1  ·  MAINTENANCE ACCESS ONLY"
+billboard = 1
+no_depth_test = false
+fixed_size = false
+pixel_size = 0.006
+modulate = Color(0.72, 0.80, 0.88, 1.0)
+outline_size = 8
+
+; ── Interactive — lever ───────────────────────────────────────────────────────
+
+[node name="Lever" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9, 0.0, 2.5)
+script = ExtResource("2_lever")
+
+[node name="BasePanel" type="MeshInstance3D" parent="Lever"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.05)
+mesh = SubResource("Mesh_LeverPanel")
+surface_material_override/0 = SubResource("Mat_Concrete")
+
+[node name="Handle" type="MeshInstance3D" parent="Lever"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.0)
+mesh = SubResource("Mesh_LeverHandle")
+surface_material_override/0 = SubResource("Mat_Lever")
+
+[node name="Zone" type="Area3D" parent="Lever"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lever/Zone"]
+shape = SubResource("Shape_LeverZone")
+
+[node name="Prompt" type="Label3D" parent="Lever"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, 0.0)
+text = "[E]  Flip Lever"
+billboard = 1
+no_depth_test = true
+fixed_size = true
+pixel_size = 0.003
+modulate = Color(1.0, 0.88, 0.42, 1.0)
+outline_size = 20
+
+; ── Interactive — cab trigger ─────────────────────────────────────────────────
+
+[node name="CabTrigger" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 36.5)
+script = ExtResource("3_cab")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CabTrigger"]
+shape = SubResource("Shape_CabZone")
+
+[node name="Prompt" type="Label3D" parent="CabTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
+text = ""
+billboard = 1
+no_depth_test = true
+fixed_size = true
+pixel_size = 0.003
+modulate = Color(1.0, 0.88, 0.42, 1.0)
+outline_size = 20
+
+; ── Characters ────────────────────────────────────────────────────────────────
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.5)
+
+[node name="Chaser" parent="." instance=ExtResource("5_chaser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -10.0)
+
+; ── Scene logic ───────────────────────────────────────────────────────────────
+
+[node name="SubwayCoordinator" type="Node" parent="."]
+script = ExtResource("1_coord")
+
+[node name="SubwayAmbience" type="AudioStreamPlayer" parent="."]
+script = ExtResource("6_ambience")

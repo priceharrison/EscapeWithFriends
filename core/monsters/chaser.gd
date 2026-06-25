@@ -300,6 +300,12 @@ func _has_line_of_sight(use_cone: bool, max_range: float) -> bool:
 	if not is_instance_valid(_player):
 		return false
 
+	# A player inside a hide spot cannot be seen — sight-based acquisition only.
+	# (Hearing still applies elsewhere, but a hidden player is locked still and
+	# therefore silent, so hiding reliably defeats this monster.)
+	if _player.has_method("is_hidden") and _player.is_hidden():
+		return false
+
 	var to_player := _player.global_position - global_position
 	var flat := Vector3(to_player.x, 0.0, to_player.z)
 	var dist := flat.length()

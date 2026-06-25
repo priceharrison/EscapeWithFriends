@@ -1,4 +1,6 @@
-[gd_scene load_steps=22 format=3 uid="uid://tractor01"]
+[gd_scene load_steps=23 format=3 uid="uid://tractor01"]
+
+[ext_resource type="PackedScene" uid="uid://bshadow01" path="res://core/props/blob_shadow.tscn" id="1_blob"]
 
 [sub_resource type="BoxMesh" id="Mesh_Chassis"]
 size = Vector3(1.3, 0.6, 2.0)
@@ -230,3 +232,6 @@ shape = SubResource("Shape_Body")
 [node name="CollisionWagon" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, -2.6)
 shape = SubResource("Shape_Wagon")
+
+[node name="BlobShadow" parent="." instance=ExtResource("1_blob")]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 6, 0, 0.02, -1.1)

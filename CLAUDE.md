@@ -22,3 +22,14 @@
 - Do not redesign approved gameplay systems unless explicitly requested.
 - Preserve a clean Git rollback point before major changes.
 - Do not manually edit generated level files when their source generator must be changed instead.
+
+## Current Priority
+
+Direction corrected 2026-06-25: **monster tension is the primary game** — hiding, running,
+sound/flashlight discipline, separation, and panicked communication. Cursed loot is a secondary,
+optional chaos layer, not the focus.
+
+Do not continue expanding the cornfield or subway as final settings yet.
+Focus next on proving the monster-tension vertical slice (`levels/cursed_loot_mini_game.tscn`):
+the Stalker + Listener, hiding, and optional cursed loot.
+See `docs/current_game_direction.md` and `docs/prototype_pivot_plan.md` for scope and build sequence.

@@ -335,7 +335,7 @@ L 'volumetric_fog_albedo = Color(0.5, 0.58, 0.72, 1)'
 L 'volumetric_fog_emission = Color(0.01, 0.015, 0.03, 1)'
 L 'volumetric_fog_emission_energy = 0.0'
 L 'volumetric_fog_gi_inject = 0.1'
-L 'volumetric_fog_anisotropy = 0.45'
+L 'volumetric_fog_anisotropy = 0.55'
 L 'volumetric_fog_length = 32.0'
 L 'volumetric_fog_detail_spread = 2.0'
 L 'volumetric_fog_ambient_inject = 0.08'
@@ -458,18 +458,17 @@ L "[node name=`"Windmill`" parent=`".`" instance=ExtResource(`"8_mill`")]"
 L "transform = $(Tf 1 1 1 ($xs[0] - 4) 0 $zs[(RoomRow 2)])"
 L ''
 $scareRooms = @(@(1, 1), @(6, 4), @(1, 7), @(6, 9))
-# Each scarecrow faces a different cardinal direction (90° increments around Y).
-$scareBasis = @(
-    "Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1",       # 0°
-    "Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0",      # 90°
-    "Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1",     # 180°
-    "Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0"       # 270°
-)
+# Each scarecrow faces a different cardinal direction ($si selects a 90°-stepped Y-rotation,
+# reusing CornTf — which emits the SAME basis form the old hand-written $scareBasis did).
+# Per-scarecrow uniform scale breaks the "four identical posts" read so the player must
+# second-guess which silhouette is the monster. Deterministic by index — draws NO $rng,
+# so the downstream loot/battery sequence stays byte-identical (gameplay placement unchanged).
+$scareScale = @(0.92, 1.08, 1.0, 1.12)
 for ($si = 0; $si -lt $scareRooms.Count; $si++) {
     $sr = $scareRooms[$si]
     $sx = $xs[(RoomCol $sr[0])]; $sz = $zs[(RoomRow $sr[1])]
     L "[node name=`"Scarecrow$si`" parent=`".`" instance=ExtResource(`"5_scare`")]"
-    L "transform = $($scareBasis[$si]), $sx, 0, $sz)"
+    L "transform = $(CornTf $scareScale[$si] $si $sx $sz)"
     L ''
 }
 
@@ -514,8 +513,12 @@ while ($dq.Count -gt 0) {
     }
 }
 
-# 1) Jackpots in the kept dead-ends
-foreach ($k in $keptDeadEnds.Keys) {
+# 1) Jackpots in the kept dead-ends.
+# Sort the keys: .NET randomizes string hash codes per process launch, so raw
+# [hashtable].Keys order varies run-to-run, which permuted which dead-end got which
+# random jackpot value (total/positions/multiset stayed identical, but the level was
+# not byte-reproducible). Sorting restores the generator's deterministic contract.
+foreach ($k in ($keptDeadEnds.Keys | Sort-Object)) {
     if ($reserved.ContainsKey($k)) { continue }
     $p = $k.Split(','); $rc = [int]$p[0]; $rr = [int]$p[1]
     Money $xs[(RoomCol $rc)] $zs[(RoomRow $rr)] (800 + $rng.Next(7) * 100)   # dead-end jackpot

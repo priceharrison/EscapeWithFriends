@@ -1,6 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://chaser001"]
+[gd_scene load_steps=13 format=3 uid="uid://chaser001"]
 
 [ext_resource type="Script" path="res://core/monsters/chaser.gd" id="1_chaser"]
+[ext_resource type="PackedScene" uid="uid://bshadow01" path="res://core/props/blob_shadow.tscn" id="2_blob"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_Body"]
 radius = 0.35
@@ -145,8 +146,9 @@ surface_material_override/0 = SubResource("Mat_Eyes")
 [node name="EyeGlow" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, -0.3)
 light_color = Color(1.0, 0.1, 0.0, 1)
-light_energy = 1.4
-omni_range = 5.0
+light_energy = 1.7
+light_volumetric_fog_energy = 1.6
+omni_range = 6.5
 shadow_enabled = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -176,3 +178,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
 volume_db = 1.0
 unit_size = 14.0
 max_distance = 45.0
+
+[node name="BlobShadow" parent="." instance=ExtResource("2_blob")]
+transform = Transform3D(1.3, 0, 0, 0, 1, 0, 0, 0, 1.3, 0, -0.02, -0.05)

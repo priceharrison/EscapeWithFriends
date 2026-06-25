@@ -79,6 +79,11 @@ var _battery        : float       = BATTERY_MAX
 var _flash_on       : bool        = false   # logical desired state (separate from .visible)
 var _flicker_timer  : float       = 0.0
 
+# While hidden (inside a hide spot) the player is locked in place: no movement,
+# jumping, crouching, or pickup. Mouse-look and the flashlight stay active so you
+# can peek and manage light. See core/hiding/hide_spot.gd.
+var _hidden         : bool        = false
+
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -191,6 +196,8 @@ func _apply_gravity(delta: float) -> void:
 
 # ── Jump ──────────────────────────────────────────────────────────────────────
 func _handle_jump() -> void:
+	if _hidden:
+		return
 	if Input.is_action_just_pressed("player_jump") and is_on_floor() and not _is_crouching:
 		if stamina.has_stamina():
 			velocity.y = JUMP_VELOCITY
@@ -199,6 +206,12 @@ func _handle_jump() -> void:
 
 # ── Movement ──────────────────────────────────────────────────────────────────
 func _handle_movement(delta: float) -> void:
+	if _hidden:
+		# Locked in place while hiding; bleed off any residual horizontal motion.
+		velocity.x = move_toward(velocity.x, 0.0, DECELERATION * delta)
+		velocity.z = move_toward(velocity.z, 0.0, DECELERATION * delta)
+		return
+
 	var wish_dir := _get_wish_direction()
 
 	var wants_sprint: bool = Input.is_action_pressed("player_sprint") and not _is_crouching and stamina.has_stamina()
@@ -247,6 +260,8 @@ func _push_rigidbodies() -> void:
 func get_noise_radius() -> float:
 	# How far the monster can hear the player right now, based on gait.
 	# Standing still is silent; crouching is sneaky; sprinting is loud.
+	if _hidden:
+		return 0.0   # locked still inside a hide spot — gait is silent
 	var speed := Vector2(velocity.x, velocity.z).length()
 	if speed < 0.6:
 		return 0.0
@@ -272,6 +287,8 @@ func _get_wish_direction() -> Vector3:
 
 # ── Crouching ─────────────────────────────────────────────────────────────────
 func _handle_crouch(delta: float) -> void:
+	if _hidden:
+		return
 	var wants_crouch := Input.is_action_pressed("player_crouch")
 
 	if wants_crouch and not _is_crouching:
@@ -318,6 +335,11 @@ func _can_stand_up() -> bool:
 
 # ── Pickup / throw ────────────────────────────────────────────────────────────
 func _handle_interact() -> void:
+	# While hidden, interact is owned by the hide spot (it handles leaving), so the
+	# player must not pick up or drop anything through the locker walls.
+	if _hidden:
+		return
+
 	if _held_object:
 		_drop_object()
 		return
@@ -368,3 +390,15 @@ func _update_held_object() -> void:
 	var target_pos := pickup_point.global_position
 	var current_pos := _held_object.global_position
 	_held_object.global_position = lerp(current_pos, target_pos, PICKUP_SPRING * get_physics_process_delta_time())
+
+
+# ── Hiding (driven by core/hiding/hide_spot.gd) ───────────────────────────────
+func set_hidden(h: bool) -> void:
+	_hidden = h
+	if h:
+		velocity.x = 0.0
+		velocity.z = 0.0
+
+
+func is_hidden() -> bool:
+	return _hidden

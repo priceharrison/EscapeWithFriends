@@ -1,0 +1,64 @@
+[gd_scene load_steps=6 format=3 uid="uid://cursed_loot_mini_game"]
+
+[ext_resource type="Script" path="res://core/cursed_loot/mini_game_manager.gd" id="1_mgr"]
+[ext_resource type="Script" path="res://core/cursed_loot/panic_overlay.gd" id="2_overlay"]
+[ext_resource type="PackedScene" uid="uid://player" path="res://core/player/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://chaser001" path="res://core/monsters/chaser.tscn" id="4_chaser"]
+[ext_resource type="Script" path="res://core/monsters/listener.gd" id="5_listener"]
+
+[sub_resource type="Environment" id="Env_CursedLoot"]
+background_mode = 1
+background_color = Color(0.008, 0.006, 0.010, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.18, 0.16, 0.24, 1)
+ambient_light_energy = 0.08
+fog_enabled = true
+fog_light_color = Color(0.10, 0.08, 0.16, 1)
+fog_density = 0.025
+glow_enabled = true
+glow_bloom = 0.03
+glow_hdr_threshold = 0.90
+glow_levels/1 = 0.1
+glow_levels/2 = 0.2
+
+; ── Scene root ────────────────────────────────────────────────────────────────
+
+[node name="CursedLootMiniGame" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_CursedLoot")
+
+; ── Logic & geometry (built procedurally in mini_game_manager.gd) ─────────────
+
+[node name="MiniGameManager" type="Node" parent="."]
+script = ExtResource("1_mgr")
+
+; ── Characters ────────────────────────────────────────────────────────────────
+
+; Player spawns in the start room facing south (toward the level).
+[node name="Player" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -3.0)
+
+; Chaser starts deep in the monster room (east wing) during safe phase.
+; Waypoints give a full loop of the map so the monster can visit every room.
+; safe_phase_duration=20s — players have ~20 s of relative safety to explore.
+[node name="Chaser" parent="." instance=ExtResource("4_chaser")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.0, 17.0)
+waypoints = PackedVector3Array(18, 0, 17, 18, 0, 13, 11, 0, 15, 4, 0, 15, 0, 0, 21, 0, 0, 29, 0, 0, 37, 0, 0, 44, 0, 0, 37, 0, 0, 21, -4, 0, 15, -11, 0, 15, -18, 0, 13, -18, 0, 17, -11, 0, 15, -4, 0, 15, 4, 0, 15)
+safe_phase_duration = 20.0
+
+; The Listener: blind, sound-driven. Haunts the southern half (deposit room +
+; corridors) so the noise of depositing loot pulls it onto the team. Hiding does
+; NOT fool it — only staying silent does. Safe phase 25 s.
+[node name="Listener" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 44.0)
+script = ExtResource("5_listener")
+waypoints = PackedVector3Array(0, 0, 44, 0, 0, 37, 0, 0, 29, 4, 0, 29, -4, 0, 29, 0, 0, 22, 0, 0, 29, 0, 0, 37)
+safe_phase_duration = 25.0
+
+; ── HUD ───────────────────────────────────────────────────────────────────────
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="PanicOverlay" type="Control" parent="UI"]
+script = ExtResource("2_overlay")
