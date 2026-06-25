@@ -130,7 +130,7 @@ background_mode = 1
 background_color = Color(0.008, 0.012, 0.024, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.04, 0.055, 0.1, 1)
-ambient_light_energy = 0.18
+ambient_light_energy = 0.225
 tonemap_mode = 4
 tonemap_exposure = 1.25
 tonemap_white = 5.0
@@ -955,27 +955,27 @@ surface_material_override/0 = SubResource("Mat_CrateWood")
 shape = SubResource("BoxShape_unit")
 
 [node name="Money0" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6.1)
 value = 1000
 
 [node name="Money1" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -13.3)
 value = 1100
 
 [node name="Money2" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -20.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0, -6.1)
 value = 800
 
 [node name="Money3" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.6, 0, -13.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, -20.5)
 value = 1000
 
 [node name="Money4" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -31.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -6.1)
 value = 1100
 
 [node name="Money5" parent="." instance=ExtResource("10_money")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -6.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -31.3)
 value = 1400
 
 [node name="Money6" parent="." instance=ExtResource("10_money")]
