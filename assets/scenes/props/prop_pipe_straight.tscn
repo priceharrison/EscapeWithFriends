@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" uid="uid://dikb8a2d8s4pv" path="res://assets/imported/kenney_factory/kenney_factory-kit_3.0/Models/GLB format/pipe-large.glb" id="1_PipeLarge"]
+
+[node name="PropPipeStraight" type="Node3D"]
+
+[node name="Visual" parent="." instance=ExtResource("1_PipeLarge")]
+transform = Transform3D(0.4, 0, 0, 0, 2.8, 0, 0, 0, 0.4, 0, 0, 0)

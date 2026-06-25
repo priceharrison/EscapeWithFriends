@@ -26,6 +26,10 @@ const CryingDollScript     := preload("res://core/cursed_loot/crying_doll.gd")
 const HeavySafeScript      := preload("res://core/cursed_loot/heavy_safe.gd")
 const HideSpotScript       := preload("res://core/hiding/hide_spot.gd")
 
+const _BoxLargeScene  := preload("uid://bj1mdmnmf7vwg")  # box-large.glb
+const _BoxSmallScene  := preload("uid://ddxx54alwmdya")  # box-small.glb
+const _PipeLargeScene := preload("uid://dikb8a2d8s4pv")  # pipe-large.glb
+
 const ROOM_H  := 3.2    # ceiling height
 const WALL_T  := 0.28   # wall thickness
 const FLOOR_T := 0.22   # floor/ceiling slab thickness
@@ -84,6 +88,7 @@ func _ready() -> void:
 	_build_all_rooms()
 	_add_all_lights()
 	_add_props()
+	_add_pipe_dressing()
 	_spawn_items()
 	_spawn_deposit_machine()
 	_spawn_exit_door()
@@ -393,12 +398,15 @@ func _add_small_box(pos: Vector3) -> void:
 func _add_prop_body(pos: Vector3, size: Vector3, mat: Material, mass_kg: float) -> void:
 	var body := RigidBody3D.new()
 	body.mass = mass_kg
-	var mesh := MeshInstance3D.new()
-	var bm   := BoxMesh.new()
-	bm.size  = size
-	mesh.mesh = bm
-	mesh.material_override = mat
-	body.add_child(mesh)
+	# Visual: Kenney box mesh scaled to match the collision footprint.
+	# box-large for heavy crates (>= 5 kg), box-small for lighter debris.
+	var scene := _BoxLargeScene if mass_kg >= 5.0 else _BoxSmallScene
+	var visual := scene.instantiate()
+	visual.position = Vector3.ZERO
+	visual.scale    = size  # Kenney boxes are ~1 m cubes; scale drives apparent size
+	for mi: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+		mi.material_override = mat
+	body.add_child(visual)
 	var col := CollisionShape3D.new()
 	var cs  := BoxShape3D.new()
 	cs.size = size
@@ -406,6 +414,42 @@ func _add_prop_body(pos: Vector3, size: Vector3, mat: Material, mass_kg: float) 
 	body.add_child(col)
 	body.position = pos
 	add_child(body)
+
+
+# ── Kenney environment dressing ───────────────────────────────────────────────
+
+func _add_static_kenney(scene: PackedScene, pos: Vector3, scale_v: Vector3,
+                        mat: Material, y_rot: float = 0.0) -> void:
+	var n := Node3D.new()
+	n.position   = pos
+	n.rotation.y = y_rot
+	var visual := scene.instantiate()
+	visual.position = Vector3.ZERO
+	visual.scale    = scale_v
+	for mi: MeshInstance3D in visual.find_children("*", "MeshInstance3D", true, false):
+		mi.material_override = mat
+	n.add_child(visual)
+	add_child(n)
+
+
+func _add_pipe_dressing() -> void:
+	# Deposit room (cx=0, cz=29, w=12, d=10) — west wall at x=−6
+	_add_static_kenney(_PipeLargeScene,
+			Vector3(-5.6, 1.5, 27.5), Vector3(0.4, 2.8, 0.4), _mat_metal)
+	_add_static_kenney(_PipeLargeScene,
+			Vector3(-5.6, 1.5, 31.0), Vector3(0.4, 2.8, 0.4), _mat_rust)
+
+	# Music room (cx=−18, cz=15, w=8, d=8) — east wall at x=−14
+	_add_static_kenney(_PipeLargeScene,
+			Vector3(-14.3, 1.5, 13.5), Vector3(0.4, 2.8, 0.4), _mat_rust)
+
+	# Monster room (cx=18, cz=15, w=8, d=8) — west wall at x=14
+	_add_static_kenney(_PipeLargeScene,
+			Vector3(14.3, 1.5, 16.0), Vector3(0.4, 2.8, 0.4), _mat_metal)
+
+	# Junction (cx=0, cz=15, w=16, d=6) — south wall at z=18, west side
+	_add_static_kenney(_PipeLargeScene,
+			Vector3(-7.5, 1.5, 17.9), Vector3(0.4, 2.8, 0.4), _mat_rust)
 
 
 # ── Cursed items ──────────────────────────────────────────────────────────────

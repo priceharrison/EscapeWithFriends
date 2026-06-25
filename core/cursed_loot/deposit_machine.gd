@@ -7,6 +7,7 @@ extends Node3D
 
 const SETTLE_DELAY := 0.45   # seconds to wait after item enters zone
 const RANGE_FOR_PROMPT := 3.5
+const _MachineFortifiedScene := preload("uid://cdajmvrt6nf5n")  # machine-fortified.glb
 
 var _mgr: Node = null
 var _pending_item: CursedItemBase = null
@@ -141,6 +142,16 @@ func _build_machine() -> void:
 	_accept_audio.pitch_scale = 2.5   # pitched high for a sharp "ding" effect
 	_accept_audio.unit_size = 12.0
 	add_child(_accept_audio)
+
+	# ── Kenney machine-fortified visual overlay ──────────────────────────────
+	# Additive: sits over the existing box body, covering it with the Kenney
+	# mesh shape. All collision, zone, lights, and slots remain unchanged.
+	var machine_visual := _MachineFortifiedScene.instantiate()
+	machine_visual.position = Vector3.ZERO
+	machine_visual.scale    = Vector3(1.0, 0.9, 0.6)
+	for mi: MeshInstance3D in machine_visual.find_children("*", "MeshInstance3D", true, false):
+		mi.material_override = machine_mat
+	add_child(machine_visual)
 
 
 func _process(delta: float) -> void:
