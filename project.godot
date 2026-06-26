@@ -26,6 +26,10 @@ SaveManager="res://autoload/save_manager.gd"
 EconomyManager="res://autoload/economy_manager.gd"
 AudioManager="res://autoload/audio_manager.gd"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/proton_scatter/plugin.cfg")
+
 [display]
 
 window/size/mode=3
