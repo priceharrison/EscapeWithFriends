@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://player_showcase"]
+
+[ext_resource type="PackedScene" uid="uid://panic_creature" path="res://assets/scenes/player/player_panic_creature.tscn" id="1_creature"]
+
+[sub_resource type="Environment" id="ShowcaseEnv"]
+background_mode = 2
+background_color = Color(0.05, 0.04, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.22, 0.22, 0.34, 1)
+ambient_light_energy = 0.48
+tonemap_mode = 3
+tonemap_exposure = 1.20
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(13, 0.1, 9)
+
+[sub_resource type="StandardMaterial3D" id="FloorMat"]
+albedo_color = Color(0.11, 0.10, 0.14, 1)
+roughness = 0.96
+
+; ── Scene root ────────────────────────────────────────────────────────────────
+
+[node name="PlayerVisualShowcase" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("ShowcaseEnv")
+
+; Key light: slightly warm, 30° pitch from above, front-lit for clear face/eye reads.
+; basis.x=(1,0,0)  basis.y=(0,0.866,-0.5)  basis.z=(0,0.5,0.866)
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.866, -0.5, 0, 0.5, 0.866, 0, 5, 0)
+light_color = Color(1.0, 0.95, 0.85, 1)
+light_energy = 1.50
+shadow_enabled = true
+
+; Camera: at (0, 1.8, 8), pitched ~11° down to centre on the two-row lineup.
+; basis.x=(1,0,0)  basis.y=(0,0.981,-0.196)  basis.z=(0,0.196,0.981)
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.981, -0.196, 0, 0.196, 0.981, 0, 1.8, 8.0)
+current = true
+
+; Simple floor so the creatures have a ground plane for depth reference.
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 1.5)
+mesh = SubResource("FloorMesh")
+material_override = SubResource("FloorMat")
+
+; ── Row 1: Colour variants ────────────────────────────────────────────────────
+; Creatures face the camera (+Z world = forward to camera) via 180° Y rotation.
+; 180° Y: Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, x, 0, z)
+
+[node name="Blue" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 0)
+color_variant = 0
+
+[node name="Green" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, 0)
+color_variant = 1
+
+[node name="Yellow" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+color_variant = 2
+
+[node name="Pink" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 0)
+color_variant = 3
+
+[node name="Orange" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 0)
+color_variant = 4
+
+; ── Row 2: Eye states (all Blue so the eye change reads clearly) ──────────────
+
+[node name="EyeNormal" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, 3)
+eye_state = 0
+
+[node name="EyeScared" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, 3)
+eye_state = 1
+
+[node name="EyePanicked" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 3)
+eye_state = 2
+
+[node name="EyeExhausted" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 2, 0, 3)
+eye_state = 3
+
+[node name="EyeStunned" parent="." instance=ExtResource("1_creature")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 4, 0, 3)
+eye_state = 4

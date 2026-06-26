@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://panic_creature"]
+
+[ext_resource type="Script" path="res://core/player/panic_creature.gd" id="1_script"]
+
+; Root is a plain Node3D — all geometry built procedurally by panic_creature.gd.
+; Attach as a child of the Player CharacterBody3D to see the creature in-game.
+; Use color_variant (0-4) and eye_state (0-4) properties in the Inspector to preview.
+
+[node name="PanicCreature" type="Node3D"]
+script = ExtResource("1_script")
