@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bdacigcs4asc5"
+path="res://.godot/imported/Props_Vessel_Tall.obj-0849017978ab1b72a80cf31725da2ecf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Props_Vessel_Tall.obj-0849017978ab1b72a80cf31725da2ecf.mesh"]
+
+source_file="res://assets/imported/quaternius/OBJ/Props_Vessel_Tall.obj"
+dest_files=["res://.godot/imported/Props_Vessel_Tall.obj-0849017978ab1b72a80cf31725da2ecf.mesh", "res://.godot/imported/Props_Vessel_Tall.obj-0849017978ab1b72a80cf31725da2ecf.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dghgro0fefx00"
+path="res://.godot/imported/DoorSingleLong_Wall_SideA.obj-f8e34dd6d643bdcb30d63260952f56d3.mesh"
+
+[deps]
+
+files=["res://.godot/imported/DoorSingleLong_Wall_SideA.obj-f8e34dd6d643bdcb30d63260952f56d3.mesh"]
+
+source_file="res://assets/imported/quaternius/OBJ/DoorSingleLong_Wall_SideA.obj"
+dest_files=["res://.godot/imported/DoorSingleLong_Wall_SideA.obj-f8e34dd6d643bdcb30d63260952f56d3.mesh", "res://.godot/imported/DoorSingleLong_Wall_SideA.obj-f8e34dd6d643bdcb30d63260952f56d3.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

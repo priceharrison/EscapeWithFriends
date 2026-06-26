@@ -20,3 +20,11 @@ addons/godotsteam/*.dll
 addons/godotsteam/*.so
 addons/godotsteam/*.dylib
 addons/godotsteam/*.framework
+
+# Kenney Factory Kit — only GLB format is used; exclude duplicate formats
+assets/imported/kenney_factory/**/FBX format/
+assets/imported/kenney_factory/**/OBJ format/
+
+# Quaternius — only OBJ is used; exclude Blender sources and FBX
+assets/imported/quaternius/Blends/
+assets/imported/quaternius/FBX/

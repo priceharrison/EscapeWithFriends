@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://fgnx1n4a2pir"
+path="res://.godot/imported/Props_Teleporter_1.obj-fe3f719a6f3e9c696e9c32b4053be229.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Props_Teleporter_1.obj-fe3f719a6f3e9c696e9c32b4053be229.mesh"]
+
+source_file="res://assets/imported/quaternius/OBJ/Props_Teleporter_1.obj"
+dest_files=["res://.godot/imported/Props_Teleporter_1.obj-fe3f719a6f3e9c696e9c32b4053be229.mesh", "res://.godot/imported/Props_Teleporter_1.obj-fe3f719a6f3e9c696e9c32b4053be229.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
