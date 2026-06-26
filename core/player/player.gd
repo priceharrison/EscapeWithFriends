@@ -57,7 +57,7 @@ const BATTERY_MAX         := 100.0  # full charge
 const BATTERY_DRAIN       := 1.6    # %/s while ON → ~62s of continuous light
 const BATTERY_LOW         := 25.0   # below this: dim + flicker
 const BATTERY_DEAD        := 0.0    # forced off at/below this
-const FLASH_ENERGY_FULL   := 3.8    # matches Flashlight.light_energy in player.tscn
+const FLASH_ENERGY_FULL   := 3.2    # matches Flashlight.light_energy in player.tscn
 const FLASH_ENERGY_DIM    := 1.2    # energy floor when nearly dead
 
 # ── Node references ───────────────────────────────────────────────────────────

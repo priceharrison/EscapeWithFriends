@@ -11,13 +11,16 @@ background_mode = 1
 background_color = Color(0.008, 0.006, 0.010, 1)
 ambient_light_source = 2
 ambient_light_color = Color(0.18, 0.16, 0.24, 1)
-ambient_light_energy = 0.08
+ambient_light_energy = 0.22
+tonemap_mode = 3
+tonemap_exposure = 1.15
+tonemap_white = 1.0
 fog_enabled = true
 fog_light_color = Color(0.10, 0.08, 0.16, 1)
-fog_density = 0.025
+fog_density = 0.018
 glow_enabled = true
-glow_bloom = 0.03
-glow_hdr_threshold = 0.90
+glow_bloom = 0.05
+glow_hdr_threshold = 0.85
 glow_levels/1 = 0.1
 glow_levels/2 = 0.2
 
@@ -39,21 +42,19 @@ script = ExtResource("1_mgr")
 [node name="Player" parent="." instance=ExtResource("3_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -3.0)
 
-; Chaser starts deep in the monster room (east wing) during safe phase.
-; Waypoints give a full loop of the map so the monster can visit every room.
-; safe_phase_duration=20s — players have ~20 s of relative safety to explore.
+; Chaser starts deep in the monster room. Expanded waypoint loop covers all 13
+; rooms in the new layout. safe_phase_duration=20s of relative safety.
 [node name="Chaser" parent="." instance=ExtResource("4_chaser")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.0, 17.0)
-waypoints = PackedVector3Array(18, 0, 17, 18, 0, 13, 11, 0, 15, 4, 0, 15, 0, 0, 21, 0, 0, 29, 0, 0, 37, 0, 0, 44, 0, 0, 37, 0, 0, 21, -4, 0, 15, -11, 0, 15, -18, 0, 13, -18, 0, 17, -11, 0, 15, -4, 0, 15, 4, 0, 15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.0, 18.0)
+waypoints = PackedVector3Array(18, 0, 18, 18, 0, 12, 12, 0, 18, 4, 0, 18, 0, 0, 22, 0, 0, 26, 0, 0, 36, 0, 0, 46, 0, 0, 54, 0, 0, 46, 0, 0, 26, -4, 0, 18, -12, 0, 18, -18, 0, 14, -18, 0, 18, -12, 0, 18, 0, 0, 18)
 safe_phase_duration = 20.0
 
-; The Listener: blind, sound-driven. Haunts the southern half (deposit room +
-; corridors) so the noise of depositing loot pulls it onto the team. Hiding does
-; NOT fool it — only staying silent does. Safe phase 25 s.
+; Listener: blind, sound-driven. Haunts deep facility (deposit + exit corridor).
+; Updated for expanded layout — deposit now at z=36, exit at z=54.
 [node name="Listener" type="CharacterBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 44.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 54.0)
 script = ExtResource("5_listener")
-waypoints = PackedVector3Array(0, 0, 44, 0, 0, 37, 0, 0, 29, 4, 0, 29, -4, 0, 29, 0, 0, 22, 0, 0, 29, 0, 0, 37)
+waypoints = PackedVector3Array(0, 0, 54, 0, 0, 46, 0, 0, 36, 4, 0, 36, -4, 0, 36, 0, 0, 30, 0, 0, 36, 0, 0, 46)
 safe_phase_duration = 25.0
 
 ; ── HUD ───────────────────────────────────────────────────────────────────────
